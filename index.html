@@ -1,0 +1,1679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Political Blueprints — Himachal Pradesh Campaign Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    input, select, textarea { color: #0f172a; }
+    input::placeholder, textarea::placeholder { color: #94a3b8; }
+    .hidden-page { display: none !important; }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 min-h-screen flex flex-col">
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed top-4 right-4 z-[9999] space-y-2 max-w-xs w-full pointer-events-none"></div>
+
+  <!-- Global Modal -->
+  <div id="global-modal" class="fixed inset-0 z-[9990] bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div id="global-modal-content" class="bg-white rounded-3xl shadow-2xl border border-slate-200 max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 space-y-4"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 bg-slate-950 text-white border-b border-slate-800 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <button onclick="navigateTo('home')" class="flex items-center gap-2.5 text-left group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center font-black text-white shadow">PB</div>
+        <div>
+          <div class="font-black text-sm sm:text-base tracking-tight leading-none group-hover:text-sky-300 transition">Political Blueprints</div>
+          <div class="text-[10px] text-slate-400 font-semibold uppercase tracking-wider mt-0.5">Himachal Pradesh &bull; 68 Seats</div>
+        </div>
+      </button>
+
+      <nav class="hidden md:flex items-center gap-1.5 text-xs font-bold">
+        <button onclick="navigateTo('home')" class="px-3 py-2 rounded-xl hover:bg-white/10 transition">Home</button>
+        <button onclick="navigateTo('results')" class="px-3 py-2 rounded-xl hover:bg-white/10 transition">Results</button>
+        <button onclick="navigateTo('voting')" class="px-3 py-2 rounded-xl hover:bg-white/10 transition">Live Poll</button>
+        <button onclick="navigateTo('tools')" class="px-3 py-2 rounded-xl hover:bg-white/10 transition">Outreach Tools</button>
+        <button onclick="navigateTo('booking')" class="px-3 py-2 rounded-xl bg-amber-500/20 text-amber-300 hover:bg-amber-500/30 border border-amber-400/30 transition">Book Campaign</button>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="header-login-btn" onclick="openLoginPage()" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-black shadow transition">Login</button>
+        <button id="header-portal-btn" onclick="navigateTo('portal')" class="hidden px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black shadow transition">Dashboard</button>
+        <button id="header-logout-btn" onclick="logoutUser()" class="hidden px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-black shadow transition">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+
+    <!-- PAGE: HOME -->
+    <section id="page-home" class="space-y-8">
+      <div class="rounded-3xl bg-gradient-to-br from-slate-950 via-slate-900 to-sky-950 text-white p-6 sm:p-10 shadow-2xl border border-slate-800 relative overflow-hidden">
+        <div class="max-w-3xl space-y-5">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/20 border border-sky-400/30 text-sky-200 text-[11px] font-black uppercase tracking-wider">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            Himachal Pradesh Election Command System
+          </span>
+          <h1 class="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
+            68 Vidhansabha Strategy, Live Polling & Ground Intelligence
+          </h1>
+          <p class="text-sm text-slate-300 leading-relaxed max-w-xl">
+            Admin, Employee, Field Team, Social Media Team, Volunteers aur Candidate (Client) — sabhi ke liye alag, secure aur real-time campaign workspace.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-1">
+            <button onclick="navigateTo('voting')" class="relative px-7 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm sm:text-base font-black shadow-[0_0_24px_rgba(16,185,129,0.75)] ring-2 ring-emerald-300/80 transition inline-flex items-center gap-2.5 animate-pulse">
+              <span class="relative flex h-3 w-3">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-200 opacity-90"></span>
+                <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-300"></span>
+              </span>
+              Live Public Poll (Vote Now)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Poll Dashboard (Candidate Counting) -->
+      <div class="space-y-4">
+        <div class="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-black text-slate-900">Live Poll Dashboard (Candidate Counting)</h2>
+            <p class="text-xs sm:text-sm text-slate-500">Kisi bhi card par click karke seedha Live Public Poll mein vote karein</p>
+          </div>
+          <button onclick="navigateTo('voting')" class="text-xs font-black text-emerald-700 hover:text-emerald-800">Open Live Poll &rarr;</button>
+        </div>
+        <div id="home-live-poll-dashboard" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4"></div>
+      </div>
+
+      <!-- Bulk WhatsApp & Bulk Voice Call / Survey Call Campaign Quick Access -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Combined Outreach Card -->
+        <div class="bg-white border-2 border-slate-200 rounded-3xl p-6 shadow-sm flex flex-col justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="text-sm font-black text-slate-800 uppercase tracking-wider">Bulk Outreach Campaigns</div>
+            <div class="text-xl font-black text-slate-900">Bulk WhatsApp &amp; Voice Call</div>
+            <p class="text-xs text-slate-600">50,000 limit ke saath bulk WhatsApp (10 MB media) ya 30-second audio clip ke saath simple / survey call schedule karein.</p>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <button type="button" onclick="openOutreachTool('wa')" class="flex-1 min-w-[140px] px-4 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-black shadow transition">
+              Bulk WhatsApp
+            </button>
+            <button type="button" onclick="openOutreachTool('vc')" class="flex-1 min-w-[140px] px-4 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-black shadow transition">
+              Bulk Voice / Survey Call
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Result Card -->
+        <button type="button" onclick="navigateTo('voting')" class="text-left bg-gradient-to-br from-slate-900 via-slate-800 to-emerald-950 hover:from-slate-800 hover:to-emerald-900 text-white border-2 border-emerald-500/40 rounded-3xl p-6 shadow-sm flex flex-col justify-between gap-4 transition cursor-pointer">
+          <div class="flex items-start justify-between gap-2 w-full">
+            <div>
+              <div class="inline-flex items-center gap-1.5 text-xs font-black text-emerald-300 uppercase tracking-wider">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                Live Result
+              </div>
+              <div class="text-xl font-black mt-1">Live Poll Vote Count</div>
+            </div>
+            <div class="text-right">
+              <div id="home-live-total-votes" class="text-3xl font-black text-emerald-300 leading-none">0</div>
+              <div class="text-[10px] font-bold text-slate-300 uppercase mt-1">Total Votes</div>
+            </div>
+          </div>
+          <div id="home-live-result-breakdown" class="grid grid-cols-2 sm:grid-cols-4 gap-2 w-full text-center text-xs">
+            <div class="rounded-2xl bg-white/10 p-2">
+              <div class="font-bold text-orange-300">BJP</div>
+              <div class="font-black text-sm mt-0.5">0</div>
+            </div>
+            <div class="rounded-2xl bg-white/10 p-2">
+              <div class="font-bold text-sky-300">INC</div>
+              <div class="font-black text-sm mt-0.5">0</div>
+            </div>
+            <div class="rounded-2xl bg-white/10 p-2">
+              <div class="font-bold text-purple-300">IND</div>
+              <div class="font-black text-sm mt-0.5">0</div>
+            </div>
+            <div class="rounded-2xl bg-white/10 p-2">
+              <div class="font-bold text-slate-300">Other</div>
+              <div class="font-black text-sm mt-0.5">0</div>
+            </div>
+          </div>
+        </button>
+      </div>
+
+      <!-- Campaign Booking Banner Card -->
+      <div class="bg-gradient-to-r from-amber-500 via-orange-500 to-rose-600 text-white rounded-3xl p-6 sm:p-8 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-2xl">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 text-white text-[11px] font-black uppercase tracking-wider">
+            End-to-End Election Services
+          </span>
+          <h3 class="text-2xl sm:text-3xl font-black leading-tight">Campaign Booking — Survey, Social Media &amp; Execution</h3>
+          <p class="text-xs sm:text-sm text-white/90">
+            Apni Vidhansabha ke liye Panchayat/Village wise Physical Survey, Social Media Campaign, Full Campaign Execution, Booth Management aur War Room setup book karein.
+          </p>
+        </div>
+        <button type="button" onclick="navigateTo('booking')" class="px-7 py-3.5 rounded-2xl bg-slate-950 hover:bg-slate-900 text-white text-sm font-black shadow-lg whitespace-nowrap transition">
+          Book Campaign Now &rarr;
+        </button>
+      </div>
+    </section>
+
+    <!-- PAGE: LOGIN -->
+    <section id="page-login" class="hidden-page">
+      <div class="max-w-2xl w-full mx-auto bg-white rounded-3xl border border-slate-200 shadow-xl p-6 sm:p-8 space-y-6">
+        <div class="text-center space-y-2">
+          <div class="w-12 h-12 mx-auto rounded-2xl bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center font-black text-white text-lg shadow">PB</div>
+          <h2 class="text-2xl font-black text-slate-900">Member Login Portal</h2>
+          <p class="text-xs text-slate-500">Apna role select karein aur login karein</p>
+        </div>
+
+        <div id="login-role-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+
+        <div id="volunteer-new-user-box" class="hidden rounded-2xl bg-emerald-50 border border-emerald-200 p-4 text-center space-y-2">
+          <div class="text-xs font-bold text-emerald-900">Naye Volunteer hain? Username nahi hai?</div>
+          <button type="button" onclick="openVolunteerOtpFlow()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black shadow transition">
+            New User (Mobile OTP Signup)
+          </button>
+        </div>
+
+        <form id="login-form" onsubmit="handleLoginSubmit(event)" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">Username</label>
+              <input id="login-username" type="text" required placeholder="e.g. admin / emp1 / field1" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">Password</label>
+              <div class="relative">
+                <input id="login-password" type="password" required placeholder="Enter password" class="w-full pl-4 pr-16 py-3 rounded-xl border border-slate-300 bg-slate-50 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500" />
+                <button type="button" onclick="toggleLoginPassword(this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-black text-sky-600 hover:text-sky-800 px-2 py-1 rounded-lg bg-sky-50 border border-sky-200 transition">Show</button>
+              </div>
+            </div>
+          </div>
+          <button type="submit" class="w-full py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-black shadow-lg transition">
+            Sign In to Dashboard
+          </button>
+        </form>
+
+        <div id="volunteer-otp-section" class="hidden space-y-4 border-t border-slate-200 pt-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-black text-emerald-800">Volunteer Mobile OTP Signup</h3>
+            <button type="button" onclick="closeVolunteerOtpFlow()" class="text-xs font-bold text-slate-500 hover:text-slate-800">Back to Login</button>
+          </div>
+          <div class="flex gap-2">
+            <input id="vol-otp-mobile" type="tel" maxlength="10" placeholder="10-digit Mobile Number" class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm font-semibold text-slate-900" />
+            <button type="button" onclick="sendVolunteerOtp()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black transition">Send OTP</button>
+          </div>
+          <div id="vol-otp-verify-box" class="hidden space-y-2">
+            <div class="flex gap-2">
+              <input id="vol-otp-code" type="text" maxlength="4" placeholder="Enter 4-digit OTP" class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm font-semibold text-slate-900" />
+              <button type="button" onclick="verifyVolunteerOtp()" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-black transition">Verify & Continue</button>
+            </div>
+            <p id="vol-otp-hint" class="text-[11px] font-bold text-emerald-700"></p>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3 text-[11px] text-slate-600 text-center">
+          <strong>Demo Credentials:</strong> Admin: <code>admin</code> / <code>admin123</code> &bull;
+          Shimla Users (pass: <code>123</code>): <code>emp1</code>, <code>field1</code>, <code>social1</code>, <code>cand1</code>, <code>vol1</code>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE: CAMPAIGN BOOKING -->
+    <section id="page-booking" class="hidden-page space-y-6">
+      <div class="rounded-3xl bg-gradient-to-br from-slate-950 via-slate-900 to-amber-950 text-white p-6 sm:p-8 shadow-xl border border-slate-800 space-y-2">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-200 text-[11px] font-black uppercase tracking-wider">
+          Campaign Booking Portal
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-black">Apni Vidhansabha Campaign Services Book Karein</h2>
+        <p class="text-xs sm:text-sm text-slate-300 max-w-2xl">
+          Neeche di gayi services mein se apni zaroorat ke hisaab se ek ya zyada services select karein aur booking request submit karein.
+        </p>
+      </div>
+
+      <!-- Selectable Service Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="booking-services-grid">
+        <label class="cursor-pointer bg-white rounded-3xl border-2 border-slate-200 hover:border-amber-400 p-5 shadow-sm flex flex-col justify-between gap-3 transition has-[:checked]:border-amber-500 has-[:checked]:bg-amber-50/40">
+          <div class="space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-full bg-sky-100 text-sky-800 text-[10px] font-black uppercase">Survey</span>
+              <input type="checkbox" name="booking-service" value="Vidhansabha Physical Survey (Panchayat/Village Wise)" class="w-4 h-4 accent-amber-600" />
+            </div>
+            <h3 class="text-base font-black text-slate-900">Vidhansabha Physical Survey</h3>
+            <p class="text-xs text-slate-600">Har Panchayat aur Village wise caste equation, local issues, booth strength aur voter mood report.</p>
+          </div>
+          <div class="text-[11px] font-bold text-slate-500">Panchayat / Village / Booth Wise</div>
+        </label>
+
+        <label class="cursor-pointer bg-white rounded-3xl border-2 border-slate-200 hover:border-amber-400 p-5 shadow-sm flex flex-col justify-between gap-3 transition has-[:checked]:border-amber-500 has-[:checked]:bg-amber-50/40">
+          <div class="space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-800 text-[10px] font-black uppercase">Digital</span>
+              <input type="checkbox" name="booking-service" value="Social Media Campaign (Reels, Graphics & Ads)" class="w-4 h-4 accent-amber-600" />
+            </div>
+            <h3 class="text-base font-black text-slate-900">Social Media Campaign</h3>
+            <p class="text-xs text-slate-600">Daily posters, reels editing, Facebook/Instagram/YouTube management aur targeted local ads.</p>
+          </div>
+          <div class="text-[11px] font-bold text-slate-500">Reels &bull; Graphics &bull; Paid Ads</div>
+        </label>
+
+        <label class="cursor-pointer bg-white rounded-3xl border-2 border-slate-200 hover:border-amber-400 p-5 shadow-sm flex flex-col justify-between gap-3 transition has-[:checked]:border-amber-500 has-[:checked]:bg-amber-50/40">
+          <div class="space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-black uppercase">Execution</span>
+              <input type="checkbox" name="booking-service" value="Full Campaign Execution & Booth Management" class="w-4 h-4 accent-amber-600" />
+            </div>
+            <h3 class="text-base font-black text-slate-900">Campaign Execution</h3>
+            <p class="text-xs text-slate-600">End-to-end election management, panna pramukh / booth team coordination aur daily task tracking.</p>
+          </div>
+          <div class="text-[11px] font-bold text-slate-500">Ground Team &bull; Booth Strategy</div>
+        </label>
+
+        <label class="cursor-pointer bg-white rounded-3xl border-2 border-slate-200 hover:border-amber-400 p-5 shadow-sm flex flex-col justify-between gap-3 transition has-[:checked]:border-amber-500 has-[:checked]:bg-amber-50/40">
+          <div class="space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-full bg-purple-100 text-purple-800 text-[10px] font-black uppercase">Outreach</span>
+              <input type="checkbox" name="booking-service" value="Door-to-Door Voter Slip & Pamphlet Drive" class="w-4 h-4 accent-amber-600" />
+            </div>
+            <h3 class="text-base font-black text-slate-900">Door-to-Door Campaign</h3>
+            <p class="text-xs text-slate-600">Ghar-ghar voter slip distribution, pamphlet drive, nukkad sabha aur influencer outreach.</p>
+          </div>
+          <div class="text-[11px] font-bold text-slate-500">Voter Connect &bull; Volunteer Drive</div>
+        </label>
+
+        <label class="cursor-pointer bg-white rounded-3xl border-2 border-slate-200 hover:border-amber-400 p-5 shadow-sm flex flex-col justify-between gap-3 transition has-[:checked]:border-amber-500 has-[:checked]:bg-amber-50/40">
+          <div class="space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-[10px] font-black uppercase">War Room</span>
+              <input type="checkbox" name="booking-service" value="Election War Room & Live Analytics Setup" class="w-4 h-4 accent-amber-600" />
+            </div>
+            <h3 class="text-base font-black text-slate-900">War Room &amp; Analytics</h3>
+            <p class="text-xs text-slate-600">Dedicated call center, live voter data dashboard, daily sentiment tracking aur opposition monitoring.</p>
+          </div>
+          <div class="text-[11px] font-bold text-slate-500">Call Center &bull; Live Dashboard</div>
+        </label>
+
+        <label class="cursor-pointer bg-white rounded-3xl border-2 border-slate-200 hover:border-amber-400 p-5 shadow-sm flex flex-col justify-between gap-3 transition has-[:checked]:border-amber-500 has-[:checked]:bg-amber-50/40">
+          <div class="space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-full bg-rose-100 text-rose-800 text-[10px] font-black uppercase">Events</span>
+              <input type="checkbox" name="booking-service" value="Rally, Roadshow & Event Management" class="w-4 h-4 accent-amber-600" />
+            </div>
+            <h3 class="text-base font-black text-slate-900">Rally &amp; Event Management</h3>
+            <p class="text-xs text-slate-600">Stage, sound, crowd mobilization, media coverage aur live streaming ke saath complete event setup.</p>
+          </div>
+          <div class="text-[11px] font-bold text-slate-500">Roadshow &bull; Public Meeting &bull; PR</div>
+        </label>
+      </div>
+
+      <!-- Booking Form -->
+      <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
+        <div class="border-b border-slate-100 pb-3">
+          <h3 class="text-lg font-black text-slate-900">Booking Details Submit Karein</h3>
+          <p class="text-xs text-slate-500">Apni jankari bharein — hamari team turant aapse sampark karegi.</p>
+        </div>
+        <form onsubmit="submitCampaignBooking(event)" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">Candidate / Client Name *</label>
+              <input id="bk-name" type="text" required placeholder="Full Name" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">Mobile Number (10-digit) *</label>
+              <input id="bk-mobile" type="tel" maxlength="10" required placeholder="e.g. 9816000001" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">Select Vidhansabha (1–68) *</label>
+              <select id="bk-seat" required class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50 text-xs sm:text-sm font-bold focus:outline-none focus:ring-2 focus:ring-amber-500"></select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">Party / Affiliation</label>
+              <select id="bk-party" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50 text-xs sm:text-sm font-bold focus:outline-none focus:ring-2 focus:ring-amber-500">
+                <option value="BJP">BJP</option>
+                <option value="INC">INC</option>
+                <option value="IND">Independent (IND)</option>
+                <option value="AAP">AAP</option>
+                <option value="CPI(M)">CPI(M)</option>
+                <option value="BSP">BSP</option>
+                <option value="Other">Other Party</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">Start Date</label>
+              <input id="bk-date" type="date" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">Estimated Budget</label>
+              <select id="bk-budget" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50 text-xs sm:text-sm font-bold focus:outline-none focus:ring-2 focus:ring-amber-500">
+                <option value="Under ₹50,000">Under ₹50,000</option>
+                <option value="₹50,000 - ₹2 Lakh">₹50,000 - ₹2 Lakh</option>
+                <option value="₹2 Lakh - ₹5 Lakh">₹2 Lakh - ₹5 Lakh</option>
+                <option value="₹5 Lakh+ (Full Campaign)">₹5 Lakh+ (Full Campaign)</option>
+                <option value="Discuss on Call">Discuss on Call</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">Additional Requirement / Notes</label>
+            <textarea id="bk-notes" rows="3" placeholder="Panchayat count, special requirements ya campaign details yahan likhein..." class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500"></textarea>
+          </div>
+          <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-black shadow-lg transition">
+            Submit Campaign Booking Request
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- PAGE: ROLE PORTAL WORKSPACE -->
+    <section id="page-portal" class="hidden-page space-y-6"></section>
+
+  </main>
+
+  <footer class="bg-slate-950 text-slate-400 text-[11px] py-5 text-center border-t border-slate-800 mt-10">
+    Political Blueprints &copy; 2026 &bull; Himachal Pradesh Campaign Intelligence Portal
+  </footer>
+
+  <!-- Floating WhatsApp Contact Button (Mobile icon + Desktop reflecting pill) -->
+  <a
+    href="https://wa.me/91858054405?text=Hello%2C%20mujhe%20Political%20Blueprints%20campaign%20services%20ke%20baare%20mein%20jankari%20chahiye."
+    target="_blank"
+    rel="noopener"
+    aria-label="WhatsApp Contact"
+    class="fixed bottom-5 right-5 z-[9980] flex items-center gap-2.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-full p-3.5 md:px-5 md:py-3.5 shadow-[0_0_24px_rgba(16,185,129,0.7)] ring-2 ring-emerald-300/80 transition transform hover:scale-105"
+  >
+    <span class="relative flex h-3 w-3 md:h-3.5 md:w-3.5">
+      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-200 opacity-90"></span>
+      <span class="relative inline-flex rounded-full h-3 w-3 md:h-3.5 md:w-3.5 bg-white"></span>
+    </span>
+    <!-- WhatsApp SVG Icon -->
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6 shrink-0">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.01c-.24.68-1.4 1.3-1.94 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.91-1.26-4.81-4.18-4.96-4.38-.15-.2-1.19-1.58-1.19-3.02 0-1.44.75-2.14 1.02-2.43.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.59.82 2 .89 2.14.07.15.12.32.02.51-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.75 1.24 1.61 2 1.11.99 2.04 1.29 2.33 1.44.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.65-.15.27.1 1.69.8 1.98.94.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/>
+    </svg>
+    <span class="hidden md:inline text-sm font-black tracking-wide animate-pulse whitespace-nowrap">
+      WhatsApp Us (858054405)
+    </span>
+  </a>
+
+  <script>
+    const STORAGE_KEYS = {
+      roleUsers: "pb_role_users_v2",
+      fieldReports: "pb_field_reports_v2",
+      socialPosts: "pb_social_posts_v2",
+      messages: "pb_messages_v2",
+      volunteerApps: "pb_vol_apps_v2",
+      volunteerDailyReports: "pb_vol_daily_v2",
+      volunteerTaskSheet: "pb_vol_task_sheet_v2",
+      pendingPolls: "pb_pending_polls_v2",
+      pollVotes: "pb_poll_votes_v2",
+      pollDeviceVotes: "pb_poll_device_votes_v2",
+      pollMobileVotes: "pb_poll_mobile_votes_v2",
+      verifiedMobileLogs: "pb_verified_mobile_logs_v2",
+      campaignBookings: "pb_campaign_bookings_v1"
+    };
+
+    const HP_SEATS = [
+      ["Churah","Chamba","BJP","Hans Raj",2642],["Bharmour","Chamba","BJP","Dr. Janak Raj",5172],["Chamba","Chamba","INC","Neeraj Nayar",7782],["Dalhousie","Chamba","BJP","D.S. Thakur",9918],["Bhattiyat","Chamba","INC","Kuldeep Singh Pathania",1567],
+      ["Nurpur","Kangra","BJP","Ranbir Singh",18752],["Indora","Kangra","INC","Malender Rajan",2250],["Fatehpur","Kangra","INC","Bhawani Singh Pathania",7354],["Jawali","Kangra","INC","Chander Kumar",3031],["Dehra","Kangra","IND","Hoshyar Singh",3877],
+      ["Jaswan-Pragpur","Kangra","BJP","Bikram Singh",1789],["Jawalamukhi","Kangra","INC","Sanjay Rattan",6404],["Jaisinghpur","Kangra","INC","Yadvinder Goma",2696],["Sullah","Kangra","BJP","Vipin Singh Parmar",7112],["Nagrota","Kangra","INC","R.S. Bali",15892],
+      ["Kangra","Kangra","BJP","Pawan Kumar Kajal",19834],["Shahpur","Kangra","INC","Kewal Singh Pathania",12243],["Dharamshala","Kangra","INC","Sudhir Sharma",3285],["Palampur","Kangra","INC","Ashish Butail",5328],["Baijnath","Kangra","INC","Kishori Lal",3446],
+      ["Lahaul & Spiti","Lahaul & Spiti","INC","Ravi Thakur",1616],["Manali","Kullu","INC","Bhuvneshwar Gaur",2957],["Kullu","Kullu","INC","Sunder Singh Thakur",4103],["Banjar","Kullu","BJP","Surender Shourie",4334],["Anni","Kullu","BJP","Lokender Kumar",6778],
+      ["Karsog","Mandi","BJP","Deep Raj",10534],["Sundernagar","Mandi","BJP","Rakesh Kumar",8125],["Nachan","Mandi","BJP","Vinod Kumar",8956],["Seraj","Mandi","BJP","Jai Ram Thakur",38183],["Darang","Mandi","BJP","Puran Chand",618],
+      ["Jogindernagar","Mandi","BJP","Prakash Prem Kumar",4339],["Dharampur","Mandi","INC","Chander Shekhar",3026],["Mandi","Mandi","BJP","Anil Sharma",10006],["Balh","Mandi","BJP","Inder Singh",1307],["Sarkaghat","Mandi","BJP","Dalip Thakur",1807],
+      ["Bhoranj","Hamirpur","INC","Suresh Kumar",60],["Sujanpur","Hamirpur","INC","Rajinder Rana",399],["Hamirpur","Hamirpur","IND","Ashish Sharma",12899],["Barsar","Hamirpur","INC","Inder Dutt Lakhanpal",13792],["Nadaun","Hamirpur","INC","Sukhvinder Singh Sukhu",3363],
+      ["Chintpurni","Una","INC","Sudarshan Singh Babloo",4858],["Gagret","Una","INC","Chaitanya Sharma",15685],["Haroli","Una","INC","Mukesh Agnihotri",9148],["Una","Una","BJP","Satpal Singh Satti",1736],["Kutlehar","Una","INC","Davinder Kumar",7579],
+      ["Jhanduta","Bilaspur","BJP","Jeet Ram Katwal",5799],["Ghumarwin","Bilaspur","INC","Rajesh Dharmani",5611],["Bilaspur","Bilaspur","BJP","Trilok Jamwal",276],["Sri Naina Deviji","Bilaspur","BJP","Randhir Sharma",171],
+      ["Arki","Solan","INC","Sanjay Awasthy",4822],["Nalagarh","Solan","IND","K.L. Thakur",13264],["Doon","Solan","INC","Ram Kumar",6811],["Solan","Solan","INC","Dhani Ram Shandil",3858],["Kasauli","Solan","INC","Vinod Sultanpuri",6768],
+      ["Pachhad","Sirmaur","BJP","Reena Kashyap",3857],["Nahan","Sirmaur","INC","Ajay Solanki",1639],["Sri Renukaji","Sirmaur","INC","Vinay Kumar",860],["Paonta Sahib","Sirmaur","BJP","Sukh Ram",8596],["Shillai","Sirmaur","INC","Harshwardhan Chauhan",382],
+      ["Chopal","Shimla","BJP","Balbir Singh Verma",5033],["Theog","Shimla","INC","Kuldeep Singh Rathore",5269],["Kasumpti","Shimla","INC","Anirudh Singh",8655],["Shimla","Shimla","INC","Harish Janartha",3037],["Shimla Rural","Shimla","INC","Vikramaditya Singh",13860],
+      ["Jubbal-Kotkhai","Shimla","INC","Rohit Thakur",5069],["Rampur","Shimla","INC","Nand Lal",567],["Rohru","Shimla","INC","Mohan Lal Brakta",19339],["Kinnaur","Kinnaur","INC","Jagat Singh Negi",6964]
+    ];
+
+    const LS_SEATS = [
+      ["1. Kangra", "Kangra"],
+      ["2. Mandi", "Mandi"],
+      ["3. Hamirpur", "Hamirpur"],
+      ["4. Shimla (SC)", "Shimla"]
+    ];
+
+    const ECI_2022_FULL = {
+      1: { electors: 78823, total: 62327, turnout: "79.07%", rows: [["Hans Raj","MALE","39","SC","BJP","Lotus",31640,455,32095,"51.49%"],["Yashwant Singh","MALE","43","SC","INC","Hand",28938,515,29453,"47.26%"],["NOTA","-","-","-","NOTA","NOTA",391,3,394,"0.63%"],["Nand Kumar Jaryal","MALE","35","SC","AAAP","Broom",380,5,385,"0.62%"]] },
+      2: { electors: 79000, total: 56509, turnout: "71.53%", rows: [["Dr. Janak Raj","MALE","43","ST","BJP","Lotus",29957,379,30336,"53.68%"],["Thakur Singh Bharmouri","MALE","75","ST","INC","Hand",24845,319,25164,"44.53%"],["NOTA","-","-","-","NOTA","NOTA",342,1,343,"0.61%"],["Puja","FEMALE","29","ST","HIMJKP","Apple",236,6,242,"0.43%"],["Parkash Chand","MALE","58","ST","AAAP","Broom",234,3,237,"0.42%"],["Rasila Ram","MALE","48","ST","HCHLJP","Road roller",187,0,187,"0.33%"]] },
+      3: { electors: 84616, total: 61528, turnout: "72.71%", rows: [["Neeraj Nayar","MALE","51","GEN","INC","Hand",31898,885,32783,"53.28%"],["Neelam Nayyar","FEMALE","60","GEN","BJP","Lotus",24602,399,25001,"40.63%"],["Indira Kapoor","FEMALE","47","ST","IND","Telephone",2416,27,2443,"3.97%"],["NOTA","-","-","-","NOTA","NOTA",537,2,539,"0.88%"],["Shasi Kant","MALE","39","SC","AAAP","Broom",346,10,356,"0.58%"],["Paras Ram","MALE","49","GEN","BSP","Elephant",246,1,247,"0.40%"],["Uttam Chand","MALE","34","ST","BVD","Hat",159,0,159,"0.26%"]] },
+      4: { electors: 75714, total: 58246, turnout: "76.93%", rows: [["D. S. Thakur","MALE","55","GEN","BJP","Lotus",32863,625,33488,"57.49%"],["Asha Kumari","FEMALE","67","GEN","INC","Hand",23073,497,23570,"40.47%"],["NOTA","-","-","-","NOTA","NOTA",380,2,382,"0.66%"],["Ashok Bakaria","MALE","54","GEN","RTRYDVBHMP","Flute",353,5,358,"0.61%"],["Rinku","MALE","35","SC","IND","Batsman",240,1,241,"0.41%"],["Manish Sareen","MALE","34","GEN","AAAP","Broom",200,7,207,"0.36%"]] },
+      5: { electors: 81594, total: 59424, turnout: "72.83%", rows: [["Kuldeep Singh Pathania","MALE","65","GEN","INC","Hand",25235,754,25989,"43.73%"],["Bikram Singh Jaryal","MALE","61","ST","BJP","Lotus",23798,624,24422,"41.10%"],["Nirmal Singh Pandey","MALE","39","GEN","IND","Hat",7646,95,7741,"13.03%"],["Amrita Chaudhry","FEMALE","35","GEN","HSP","Cake",594,13,607,"1.02%"],["NOTA","-","-","-","NOTA","NOTA",464,4,468,"0.79%"],["Naresh Kumar","MALE","45","GEN","AAAP","Broom",189,8,197,"0.33%"]] },
+      6: { electors: 93717, total: 70664, turnout: "75.40%", rows: [["Ranbir Singh (Nikka)","MALE","44","GEN","BJP","Lotus",43679,453,44132,"62.45%"],["Ajay Mahajan","MALE","64","GEN","INC","Hand",24816,564,25380,"35.92%"],["Sali Ram","MALE","56","SC","BSP","Elephant",324,1,325,"0.46%"],["NOTA","-","-","-","NOTA","NOTA",300,2,302,"0.43%"],["Manisha Kumari","FEMALE","30","GEN","AAAP","Broom",271,15,286,"0.40%"],["Subhash Singh Dhadwal","MALE","66","GEN","IND","Auto-rickshaw",238,1,239,"0.34%"]] },
+      7: { electors: 93244, total: 67618, turnout: "72.52%", rows: [["Malender Rajan","MALE","49","SC","INC","Hand",30421,376,30797,"45.55%"],["Reeta Devi","FEMALE","47","SC","BJP","Lotus",28179,368,28547,"42.22%"],["Manohar Lal","MALE","63","SC","IND","Letter box",4394,48,4442,"6.57%"],["Jagdish Singh","MALE","46","SC","AAAP","Broom",1455,19,1474,"2.18%"],["Nirmal Parshad","MALE","48","SC","IND","Gas cylinder",1461,9,1470,"2.17%"],["NOTA","-","-","-","NOTA","NOTA",478,4,482,"0.71%"],["Hans Raj","MALE","72","SC","BSP","Elephant",258,3,261,"0.39%"],["Laxman Dass","MALE","34","SC","HSP","Football",144,1,145,"0.21%"]] },
+      8: { electors: 90203, total: 64133, turnout: "71.10%", rows: [["Bhawani Singh Pathania","MALE","48","GEN","INC","Hand",32452,786,33238,"51.83%"],["Rakesh Pathania","MALE","58","GEN","BJP","Lotus",25462,422,25884,"40.36%"],["Kripal Singh Parmar","MALE","63","GEN","IND","Sewing machine",2794,17,2811,"4.38%"],["Dr. Rajan Sushant","MALE","67","GEN","AAAP","Broom",1266,36,1302,"2.03%"],["Tilak Raj","MALE","30","GEN","BSP","Elephant",281,17,298,"0.46%"],["NOTA","-","-","-","NOTA","NOTA",185,0,185,"0.29%"],["Dr. Ashok Kumar Somal","MALE","64","GEN","IND","Whistle",155,1,156,"0.24%"],["Adv. Sanjay Sharma","MALE","55","GEN","IND","Ship",140,1,141,"0.22%"],["Vijay Koundal","MALE","63","GEN","IND","Auto-rickshaw",117,1,118,"0.18%"]] },
+      9: { electors: 101845, total: 74669, turnout: "73.32%", rows: [["Chander Kumar","MALE","78","GEN","INC","Hand",37220,1023,38243,"51.22%"],["Sanjay Guleria","MALE","60","GEN","BJP","Lotus",34589,623,35212,"47.16%"],["NOTA","-","-","-","NOTA","NOTA",370,3,373,"0.50%"],["Arun Kumar","MALE","42","GEN","HIMJKP","Apple",300,6,306,"0.41%"],["Baldev Raj","MALE","62","GEN","AAAP","Broom",263,14,277,"0.37%"],["Bir Singh","MALE","69","SC","BSP","Elephant",251,7,258,"0.35%"]] },
+      10: { electors: 85263, total: 60575, turnout: "71.04%", rows: [["Hoshyar Singh","MALE","56","GEN","IND","Diamond",22563,434,22997,"37.96%"],["Dr. Rajesh Sharma","MALE","56","GEN","INC","Hand",18539,581,19120,"31.56%"],["Ramesh Chand","MALE","71","GEN","BJP","Lotus",16375,355,16730,"27.62%"],["Varun Kumar","MALE","26","GEN","IND","Flute",553,7,560,"0.92%"],["Manish Kumar","MALE","46","GEN","AAAP","Broom",465,18,483,"0.80%"],["NOTA","-","-","-","NOTA","NOTA",467,5,472,"0.78%"],["Harbans Singh","MALE","60","SC","BSP","Elephant",210,3,213,"0.35%"]] },
+      11: { electors: 79856, total: 59201, turnout: "74.13%", rows: [["Bikram Singh","MALE","58","GEN","BJP","Lotus",22189,469,22658,"38.27%"],["Surinder Singh Mankotia","MALE","58","GEN","INC","Hand",20318,551,20869,"35.25%"],["Sanjay Prashar","MALE","51","GEN","IND","Ship",13173,232,13405,"22.64%"],["Mukesh Kumar","MALE","40","GEN","IND","Diamond",1649,9,1658,"2.80%"],["NOTA","-","-","-","NOTA","NOTA",256,3,259,"0.44%"],["Prem Chand","MALE","61","SC","BSP","Elephant",185,4,189,"0.32%"],["Sahil Chouhan","MALE","26","GEN","AAAP","Broom",158,5,163,"0.28%"]] },
+      12: { electors: 80141, total: 59872, turnout: "74.71%", rows: [["Sanjay Rattan","MALE","59","GEN","INC","Hand",26920,907,27827,"46.48%"],["Ravinder Singh","MALE","67","GEN","BJP","Lotus",20850,573,21423,"35.78%"],["Atul Kaushal","MALE","40","GEN","IND","Sewing machine",9408,103,9511,"15.89%"],["Hoshiar Singh","MALE","58","SC","AAAP","Broom",603,13,616,"1.03%"],["NOTA","-","-","-","NOTA","NOTA",200,1,201,"0.34%"],["Sushil Kumar","MALE","43","SC","BSP","Elephant",196,5,201,"0.34%"],["Sunil Kumar","MALE","46","GEN","IND","Football player",91,2,93,"0.16%"]] },
+      13: { electors: 85180, total: 55637, turnout: "65.32%", rows: [["Yadvinder Goma","MALE","36","SC","INC","Hand",27464,594,28058,"50.43%"],["Ravinder Kumar Dhiman","MALE","61","SC","BJP","Lotus",24870,492,25362,"45.58%"],["Sushil Kumar","MALE","47","SC","RTRYDVBHMP","Flute",931,12,943,"1.69%"],["Santosh Kumar","MALE","49","SC","AAAP","Broom",680,17,697,"1.25%"],["NOTA","-","-","-","NOTA","NOTA",289,9,298,"0.54%"],["Surender Singh","MALE","37","SC","IND","Apple",152,3,155,"0.28%"],["Dr. Kehar Singh","MALE","52","SC","IND","Pen nib with seven rays",122,2,124,"0.22%"]] },
+      14: { electors: 106976, total: 75845, turnout: "70.90%", rows: [["Vipin Singh Parmar","MALE","59","GEN","BJP","Lotus",35840,830,36670,"48.35%"],["Jagjiwan Paul","MALE","68","GEN","IND","Football",29038,520,29558,"38.97%"],["Jagdish Chand Sapehia","MALE","67","GEN","INC","Hand",6656,172,6828,"9.00%"],["Ravinder Singh","MALE","56","SC","AAAP","Broom",946,17,963,"1.27%"],["Chander Bhan","MALE","56","SC","IND","Apple",756,4,760,"1.00%"],["NOTA","-","-","-","NOTA","NOTA",390,4,394,"0.52%"],["Suman Kumar","MALE","27","GEN","IND","Ring",231,1,232,"0.31%"],["Rekha Rani","FEMALE","40","GEN","IND","Gas cylinder",203,8,211,"0.28%"],["Suresh Kumar","MALE","37","GEN","BSP","Elephant",164,1,165,"0.22%"],["Dr. Swaroop Singh Rana","MALE","62","GEN","IND","Telephone",62,2,64,"0.08%"]] },
+      15: { electors: 90962, total: 70275, turnout: "77.26%", rows: [["R.S. Bali","MALE","43","GEN","INC","Hand",41465,614,42079,"59.88%"],["Arun Kumar (Kuka)","MALE","58","GEN","BJP","Lotus",25595,592,26187,"37.26%"],["Uma Kant","MALE","43","GEN","AAAP","Broom",1313,19,1332,"1.90%"],["NOTA","-","-","-","NOTA","NOTA",382,3,385,"0.55%"],["Sikander Kumar","MALE","40","ST","IND","Telephone",288,4,292,"0.42%"]] },
+      16: { electors: 83547, total: 63339, turnout: "75.81%", rows: [["Pawan Kumar Kajal","MALE","48","GEN","BJP","Lotus",34505,734,35239,"55.64%"],["Choudhary Surinder Kaku","MALE","68","GEN","INC","Hand",14915,490,15405,"24.32%"],["Kulbhash Chand","MALE","58","GEN","IND","Auto-rickshaw",7899,95,7994,"12.62%"],["Amit Verma","MALE","45","GEN","IND","Battery torch",3010,23,3033,"4.79%"],["Raj Kumar","MALE","68","GEN","AAAP","Broom",848,18,866,"1.37%"],["NOTA","-","-","-","NOTA","NOTA",457,7,464,"0.73%"],["Vijay Kumar","MALE","59","GEN","BSP","Elephant",334,4,338,"0.53%"]] },
+      17: { electors: 89978, total: 66088, turnout: "73.45%", rows: [["Kewal Singh","MALE","53","GEN","INC","Hand",35862,741,36603,"55.39%"],["Sarveen Choudhary","FEMALE","56","GEN","BJP","Lotus",23931,429,24360,"36.86%"],["Joginder Singh (Panku Kangdia)","MALE","30","ST","IND","Gas cylinder",2281,17,2298,"3.48%"],["Abhishek Singh","MALE","44","GEN","AAAP","Broom",1559,17,1576,"2.38%"],["NOTA","-","-","-","NOTA","NOTA",516,3,519,"0.79%"],["Ramesh Gautam","MALE","33","SC","IND","Hat",325,5,330,"0.50%"],["Banarshi Dass Dogra","MALE","61","GEN","BSP","Elephant",304,2,306,"0.46%"],["Ashish Sharma","MALE","30","ST","HSP","Saw",96,0,96,"0.15%"]] },
+      18: { electors: 83829, total: 60010, turnout: "71.59%", rows: [["Sudhir Sharma","MALE","50","GEN","INC","Hand",26689,634,27323,"45.53%"],["Rakesh Choudhary","MALE","44","GEN","BJP","Lotus",23563,475,24038,"40.06%"],["Vipan Nehria","MALE","37","ST","IND","CCTV Camera",7332,84,7416,"12.36%"],["Kulwant Singh Rana","MALE","67","GEN","AAAP","Broom",512,15,527,"0.88%"],["NOTA","-","-","-","NOTA","NOTA",429,9,438,"0.73%"],["Subhash Chand Shukla","MALE","69","GEN","IND","Letter box",169,1,170,"0.28%"],["Dr. Abhay Kumar Ashok","MALE","62","GEN","IND","Robot",96,2,98,"0.16%"]] },
+      19: { electors: 78449, total: 57476, turnout: "73.27%", rows: [["Ashish Butail","MALE","42","GEN","INC","Hand",29980,894,30874,"53.72%"],["Trilok Kapoor","MALE","54","ST","BJP","Lotus",24843,703,25546,"44.45%"],["Sanjay Bhardwaj","MALE","52","GEN","AAAP","Broom",423,7,430,"0.75%"],["NOTA","-","-","-","NOTA","NOTA",378,4,382,"0.66%"],["Suresh Kumar","MALE","48","SC","BSP","Elephant",230,14,244,"0.42%"]] },
+      20: { electors: 91352, total: 58301, turnout: "63.82%", rows: [["Kishori Lal","MALE","75","SC","INC","Hand",28605,733,29338,"50.32%"],["Mulkh Raj Premi","MALE","52","SC","BJP","Lotus",25395,497,25892,"44.41%"],["Parmodh Chand","MALE","48","SC","AAAP","Broom",1086,23,1109,"1.90%"],["NOTA","-","-","-","NOTA","NOTA",661,8,669,"1.15%"],["Ajay Kumar","MALE","47","SC","BSP","Elephant",523,13,536,"0.92%"],["Gurdas Ram","MALE","50","SC","IND","Battery torch",528,3,531,"0.91%"],["Vishesh Verma","MALE","38","SC","SWAP","Nagrik",223,3,226,"0.39%"]] },
+      21: { electors: 25496, total: 18801, turnout: "73.74%", rows: [["Ravi Thakur","MALE","60","ST","INC","Hand",9734,214,9948,"52.91%"],["Dr. Ram Lal Markanda","MALE","56","ST","BJP","Lotus",8058,274,8332,"44.32%"],["Sudarshan Jaspa","MALE","41","ST","AAAP","Broom",441,13,454,"2.41%"],["NOTA","-","-","-","NOTA","NOTA",64,3,67,"0.36%"]] },
+      22: { electors: 74903, total: 60437, turnout: "80.69%", rows: [["Bhuvneshwar Gaur","MALE","48","GEN","INC","Hand",29331,561,29892,"49.46%"],["Govind Singh Thakur","MALE","54","GEN","BJP","Lotus",26468,467,26935,"44.57%"],["Mahinder Singh","MALE","46","GEN","IND","Apple",1331,14,1345,"2.23%"],["Amar Chand","MALE","43","GEN","RTRYDVBHMP","Flute",981,16,997,"1.65%"],["Anurag Prarthi","MALE","51","GEN","AAAP","Broom",720,10,730,"1.21%"],["Tara Chand","MALE","57","SC","BSP","Elephant",297,3,300,"0.50%"],["NOTA","-","-","-","NOTA","NOTA",237,1,238,"0.39%"]] },
+      23: { electors: 92050, total: 71165, turnout: "77.31%", rows: [["Sunder Singh Thakur","MALE","57","GEN","INC","Hand",29413,873,30286,"42.56%"],["Narotam Singh","MALE","55","GEN","BJP","Lotus",25493,690,26183,"36.79%"],["Ram Singh","MALE","62","SC","IND","Telephone",11790,147,11937,"16.77%"],["Sher Singh","MALE","47","GEN","AAAP","Broom",1101,18,1119,"1.57%"],["Hotam Singh","MALE","54","GEN","CPI(M)","Hammer, sickle & star",1093,9,1102,"1.55%"],["NOTA","-","-","-","NOTA","NOTA",341,5,346,"0.49%"],["Lot Rama Thakur","MALE","53","GEN","IND","Gramophone",191,1,192,"0.27%"]] },
+      24: { electors: 75592, total: 61908, turnout: "81.90%", rows: [["Surender Shourie","MALE","41","GEN","BJP","Lotus",24241,797,25038,"40.44%"],["Khimi Ram","MALE","73","GEN","INC","Hand",19963,741,20704,"33.44%"],["Hiteshwar Singh","MALE","48","GEN","IND","Telephone",14568,364,14932,"24.12%"],["NOTA","-","-","-","NOTA","NOTA",489,3,492,"0.79%"],["Neeraj Saini","MALE","52","GEN","AAAP","Broom",264,3,267,"0.43%"],["Jhabe Ram Kaushal","MALE","44","SC","BSP","Elephant",259,4,263,"0.42%"],["Chet Ram","MALE","48","SC","HIMJKP","Apple",212,0,212,"0.34%"]] },
+      25: { electors: 88955, total: 67468, turnout: "75.85%", rows: [["Lokender Kumar","MALE","34","SC","BJP","Lotus",23491,642,24133,"35.77%"],["Paras Ram","MALE","49","SC","IND","Gas cylinder",16768,587,17355,"25.72%"],["Bansi Lal","MALE","55","SC","INC","Hand",13699,525,14224,"21.08%"],["Kishori Lal","MALE","52","SC","IND","Apple",6782,111,6893,"10.22%"],["Devki Nand","MALE","45","SC","CPI(M)","Hammer, sickle & star",3551,23,3574,"5.30%"],["Inder Pal","MALE","40","SC","AAAP","Broom",756,13,769,"1.14%"],["NOTA","-","-","-","NOTA","NOTA",515,5,520,"0.77%"]] },
+      26: { electors: 76609, total: 60169, turnout: "78.54%", rows: [["Deep Raj","MALE","34","SC","BJP","Lotus",33655,857,34512,"57.36%"],["Mahesh Raj","MALE","51","SC","INC","Hand",23139,839,23978,"39.85%"],["Kishori Lal","MALE","31","SC","CPI(M)","Hammer, sickle & star",471,9,480,"0.80%"],["Bhagwant Singh","MALE","57","SC","AAAP","Broom",468,3,471,"0.78%"],["NOTA","-","-","-","NOTA","NOTA",357,6,363,"0.60%"],["Chaman Lal","MALE","55","SC","BSP","Elephant",207,2,209,"0.35%"],["Ghanshyam Azad","MALE","35","SC","IND","Gas cylinder",156,0,156,"0.26%"]] },
+      27: { electors: 83690, total: 66651, turnout: "79.64%", rows: [["Rakesh Jamwal","MALE","48","GEN","BJP","Lotus",28413,1019,29432,"44.16%"],["Sohan Lal","MALE","64","GEN","INC","Hand",20588,719,21307,"31.97%"],["Abhishek Thakur","MALE","47","GEN","IND","Telephone",14402,302,14704,"22.06%"],["Narayan Singh","MALE","35","SC","BSP","Elephant",268,7,275,"0.41%"],["NOTA","-","-","-","NOTA","NOTA",207,4,211,"0.32%"],["Thakur Singh","MALE","69","GEN","SaSP","Apple",193,2,195,"0.29%"],["Tek Chand","MALE","61","GEN","IND","Batsman",148,1,149,"0.22%"],["Advocate Pooja Thakur","FEMALE","31","GEN","AAAP","Broom",134,14,148,"0.22%"],["Het Ram","MALE","42","GEN","IND","Sewing machine",138,2,140,"0.21%"],["Ran Vijay Singh","MALE","36","GEN","RTRYDVBHMP","Flute",89,1,90,"0.14%"]] },
+      28: { electors: 88483, total: 71559, turnout: "80.87%", rows: [["Vinod Kumar","MALE","42","SC","BJP","Lotus",32122,1078,33200,"46.40%"],["Naresh Kumar","MALE","47","SC","INC","Hand",23361,883,24244,"33.88%"],["Gian Chand","MALE","44","SC","IND","Apple",9981,152,10133,"14.16%"],["Jasveer Singh","MALE","31","SC","IND","Gas cylinder",2622,69,2691,"3.76%"],["NOTA","-","-","-","NOTA","NOTA",448,8,456,"0.64%"],["Nand Lal","MALE","49","SC","BSP","Elephant",313,6,319,"0.45%"],["Jabna Kumari","FEMALE","29","SC","AAAP","Broom",269,21,290,"0.41%"],["Saunu Ram","MALE","62","SC","IND","Bat",221,5,226,"0.32%"]] },
+      29: { electors: 84315, total: 70752, turnout: "83.91%", rows: [["Jai Ram Thakur","MALE","57","GEN","BJP","Lotus",52076,1486,53562,"75.70%"],["Chet Ram","MALE","62","GEN","INC","Hand",15069,310,15379,"21.74%"],["Mahender Rana","MALE","40","GEN","CPI(M)","Hammer, sickle & star",799,19,818,"1.16%"],["Gita Nand","MALE","61","GEN","AAAP","Broom",338,1,339,"0.48%"],["NOTA","-","-","-","NOTA","NOTA",289,3,292,"0.41%"],["Indra Devi","FEMALE","53","GEN","BSP","Elephant",260,4,264,"0.37%"],["Narender Kumar","MALE","35","GEN","IND","Apple",98,0,98,"0.14%"]] },
+      30: { electors: 91525, total: 73490, turnout: "80.30%", rows: [["Puran Chand Thakur","MALE","65","GEN","BJP","Lotus",35843,729,36572,"49.76%"],["Kaul Singh","MALE","76","GEN","INC","Hand",34856,1098,35954,"48.92%"],["NOTA","-","-","-","NOTA","NOTA",570,9,579,"0.79%"],["Ramesh Kumar","MALE","34","SC","BSP","Elephant",380,5,385,"0.52%"]] },
+      31: { electors: 101046, total: 70563, turnout: "69.83%", rows: [["Prakash Rana","MALE","60","GEN","BJP","Lotus",32715,1067,33782,"47.87%"],["Thakur Surender Paul","MALE","62","GEN","INC","Hand",28354,1089,29443,"41.73%"],["Kushal Bhardwaj","MALE","53","GEN","CPI(M)","Hammer, sickle & star",3081,56,3137,"4.45%"],["Sanjeev Bhandari","MALE","48","GEN","IND","Gas cylinder",2459,35,2494,"3.53%"],["Ravinder Pal Singh","MALE","51","GEN","AAAP","Broom",365,18,383,"0.54%"],["NOTA","-","-","-","NOTA","NOTA",369,8,377,"0.53%"],["Kamal Kant","MALE","48","GEN","RTRYDVBHMP","Flute",250,9,259,"0.37%"],["Narender Kumar","MALE","47","GEN","BSP","Elephant",235,9,244,"0.35%"],["Thakur Surender Singh Advocate","MALE","64","GEN","IND","Cup & saucer",202,4,206,"0.29%"],["Baba Lal Giri","MALE","74","GEN","IND","Tongs",95,4,99,"0.14%"],["Kulbhushan Thakur","MALE","42","GEN","IND","Football",80,2,82,"0.12%"],["Mehar Chand","MALE","67","SC","RSHTLKNTP","Battery torch",55,2,57,"0.08%"]] },
+      32: { electors: 82732, total: 59857, turnout: "72.35%", rows: [["Chander Shekhar","MALE","49","GEN","INC","Hand",29621,1442,31063,"51.90%"],["Rajat Thakur","MALE","45","GEN","BJP","Lotus",26814,1223,28037,"46.84%"],["Rakesh Mandhotra","MALE","42","GEN","AAAP","Broom",217,13,230,"0.38%"],["NOTA","-","-","-","NOTA","NOTA",210,6,216,"0.36%"],["Prakash Chand Bhardwaj","MALE","64","SC","BSP","Elephant",158,12,170,"0.28%"],["Chander Shekhar","MALE","49","GEN","IND","Batsman",135,6,141,"0.24%"]] },
+      33: { electors: 78113, total: 58650, turnout: "75.08%", rows: [["Anil Sharma","MALE","66","GEN","BJP","Lotus",30204,1099,31303,"53.37%"],["Champa Thakur","FEMALE","48","GEN","INC","Hand",20424,873,21297,"36.31%"],["Praveen Sharma \"Pinnu\"","MALE","46","GEN","IND","Auto-rickshaw",4040,66,4106,"7.00%"],["Shyam Lal","MALE","52","GEN","AAAP","Broom",538,21,559,"0.95%"],["NOTA","-","-","-","NOTA","NOTA",442,6,448,"0.76%"],["Chet Ram","MALE","49","SC","BSP","Elephant",266,6,272,"0.46%"],["Rajeev Kumar","MALE","34","GEN","IND","Telephone",246,5,251,"0.43%"],["Major Khem Singh Thakur","MALE","51","GEN","IND","Gas cylinder",143,14,157,"0.27%"],["Laxmender Singh","MALE","56","GEN","IND","Apple",145,3,148,"0.25%"],["Sanjay Kumar","MALE","34","GEN","RTRYDVBHMP","Flute",104,5,109,"0.19%"]] },
+      34: { electors: 81597, total: 64726, turnout: "79.32%", rows: [["Inder Singh","MALE","60","SC","BJP","Lotus",30774,1018,31792,"49.12%"],["Prakash Chaudhary","MALE","60","SC","INC","Hand",29186,1299,30485,"47.10%"],["Tara Chand","MALE","60","SC","AAAP","Broom",1372,34,1406,"2.17%"],["NOTA","-","-","-","NOTA","NOTA",487,11,498,"0.77%"],["Prof. Prem Kumar Hawal","MALE","45","SC","BSP","Elephant",286,14,300,"0.46%"],["Jiwan Ram","MALE","45","SC","RTRYDVBHMP","Flute",235,10,245,"0.38%"]] },
+      35: { electors: 92207, total: 63761, turnout: "69.15%", rows: [["Dalip Thakur","MALE","57","GEN","BJP","Lotus",26515,831,27346,"42.89%"],["Pawan Kumar","MALE","48","GEN","INC","Hand",24534,1005,25539,"40.05%"],["Munish Sharma","MALE","38","GEN","IND","Apple",9687,173,9860,"15.46%"],["NOTA","-","-","-","NOTA","NOTA",331,11,342,"0.54%"],["Kailash Chand","MALE","32","GEN","RTRYDVBHMP","Flute",253,9,262,"0.41%"],["Dhameshwar Ram","MALE","47","GEN","AAAP","Broom",200,10,210,"0.33%"],["Ramesh Chand","MALE","53","SC","BSP","Elephant",197,5,202,"0.32%"]] },
+      36: { electors: 82738, total: 57417, turnout: "69.40%", rows: [["Suresh Kumar","MALE","55","SC","INC","Hand",23917,862,24779,"43.16%"],["Dr. Anil Dhiman","MALE","59","SC","BJP","Lotus",23985,734,24719,"43.05%"],["Pawan Kumar","MALE","48","SC","IND","Gas cylinder",6744,117,6861,"11.95%"],["Rajni Kaushal","FEMALE","49","SC","AAAP","Broom",439,24,463,"0.81%"],["Jarnail Singh","MALE","63","SC","BSP","Elephant",295,7,302,"0.53%"],["NOTA","-","-","-","NOTA","NOTA",289,4,293,"0.51%"]] },
+      37: { electors: 75396, total: 55597, turnout: "73.74%", rows: [["Rajinder Rana","MALE","56","GEN","INC","Hand",26834,845,27679,"49.79%"],["Ranjit Singh Rana","MALE","65","GEN","BJP","Lotus",26718,562,27280,"49.07%"],["NOTA","-","-","-","NOTA","NOTA",233,4,237,"0.43%"],["Anil Rana","MALE","31","GEN","AAAP","Broom",194,18,212,"0.38%"],["Gian Chand","MALE","68","SC","BSP","Elephant",100,3,103,"0.19%"],["Rajesh Kumar","MALE","47","GEN","IND","Air conditioner",82,4,86,"0.15%"]] },
+      38: { electors: 76646, total: 55039, turnout: "71.81%", rows: [["Ashish Sharma","MALE","35","GEN","IND","Batsman",25533,383,25916,"47.09%"],["Dr. Pushpinder Verma","MALE","47","GEN","INC","Hand",12482,535,13017,"23.65%"],["Narinder Thakur","MALE","65","GEN","BJP","Lotus",12480,314,12794,"23.25%"],["Naresh Kumar Darji","MALE","54","SC","IND","Sewing machine",1208,9,1217,"2.21%"],["Dr. Kashmir Singh Thakur","MALE","68","GEN","CPI(M)","Hammer, sickle & star",621,6,627,"1.14%"],["Ashish Kumar","MALE","42","GEN","IND","Bead necklace",547,10,557,"1.01%"],["Sushil Kumar Surroch","MALE","64","GEN","AAAP","Broom",293,5,298,"0.54%"],["NOTA","-","-","-","NOTA","NOTA",244,2,246,"0.45%"],["Abhinay Bhardwaj","MALE","40","GEN","RTRYDVBHMP","Flute",225,6,231,"0.42%"],["Praveen Kumar Kaushal","MALE","45","SC","BSP","Elephant",136,0,136,"0.25%"]] },
+      39: { electors: 87505, total: 62907, turnout: "71.89%", rows: [["Inder Dutt Lakhanpal","MALE","60","GEN","INC","Hand",29105,1188,30293,"48.16%"],["Maya Sharma","FEMALE","52","GEN","BJP","Lotus",15931,570,16501,"26.23%"],["Sanjeev Kumar","MALE","52","GEN","IND","Truck",14994,258,15252,"24.25%"],["NOTA","-","-","-","NOTA","NOTA",294,3,297,"0.47%"],["Rattan Chand Katoch","MALE","64","SC","BSP","Elephant",200,8,208,"0.33%"],["Gulshan Soni","MALE","50","GEN","AAAP","Broom",148,10,158,"0.25%"],["Paramjit Dhatwalia","MALE","34","GEN","HIMJKP","Apple",130,2,132,"0.21%"],["Naresh Kumar","MALE","43","GEN","RTRYDVBHMP","Flute",63,3,66,"0.10%"]] },
+      40: { electors: 94931, total: 71039, turnout: "74.83%", rows: [["Sukhvinder Singh Sukhu","MALE","58","GEN","INC","Hand",35011,1131,36142,"50.88%"],["Vijay Agnihotri","MALE","55","GEN","BJP","Lotus",31954,825,32779,"46.14%"],["Shankey Thukral","MALE","31","GEN","AAAP","Broom",1469,18,1487,"2.09%"],["Desh Raj Daroch","MALE","63","SC","BSP","Elephant",225,0,225,"0.32%"],["NOTA","-","-","-","NOTA","NOTA",186,6,192,"0.27%"],["Ranjit Singh Jeetu","MALE","47","GEN","IND","Sewing machine",113,3,116,"0.16%"],["Surender Kumar Gautam","MALE","51","SC","IND","Television",97,1,98,"0.14%"]] },
+      41: { electors: 84013, total: 62072, turnout: "73.88%", rows: [["Sudarshan Singh Babloo","MALE","41","SC","INC","Hand",31816,896,32712,"52.70%"],["Balbir Singh","MALE","59","SC","BJP","Lotus",27239,615,27854,"44.87%"],["Ram Paul","MALE","45","SC","AAAP","Broom",755,12,767,"1.24%"],["NOTA","-","-","-","NOTA","NOTA",353,2,355,"0.57%"],["Virender Kumar","MALE","40","SC","BSP","Elephant",220,6,226,"0.36%"],["Kewal Kumar","MALE","48","SC","IND","Diamond",152,6,158,"0.25%"]] },
+      42: { electors: 84517, total: 66665, turnout: "78.88%", rows: [["Chaitanya Sharma","MALE","28","GEN","INC","Hand",40001,766,40767,"61.15%"],["Rajesh Thakur","MALE","57","GEN","BJP","Lotus",24484,598,25082,"37.62%"],["NOTA","-","-","-","NOTA","NOTA",400,4,404,"0.61%"],["Manohar Lal Dadwal","MALE","62","GEN","AAAP","Broom",139,6,145,"0.22%"],["Vinod Dadwal (Pintu)","MALE","38","GEN","RTRYDVBHMP","Flute",121,4,125,"0.19%"],["Lekh Raj Katnoria","MALE","57","SC","BSP","Elephant",93,4,97,"0.15%"],["Raghubir Singh","MALE","65","GEN","HIMJKP","Apple",43,2,45,"0.07%"]] },
+      43: { electors: 88951, total: 69858, turnout: "78.54%", rows: [["Mukesh Agnihotri","MALE","61","GEN","INC","Hand",37756,896,38652,"55.33%"],["Ram Kumar","MALE","53","GEN","BJP","Lotus",29008,496,29504,"42.23%"],["Naresh Kumar","MALE","51","SC","BSP","Elephant",629,7,636,"0.91%"],["Ravinder Mann","MALE","39","GEN","AAAP","Broom",588,13,601,"0.86%"],["Ashhwani Kumar Rana","MALE","49","GEN","RTRYDVBHMP","Flute",286,4,290,"0.42%"],["NOTA","-","-","-","NOTA","NOTA",174,1,175,"0.25%"]] },
+      44: { electors: 87136, total: 67877, turnout: "77.90%", rows: [["Satpal Singh Satti","MALE","58","GEN","BJP","Lotus",33423,551,33974,"50.05%"],["Satpal Singh Raizada","MALE","52","GEN","INC","Hand",31867,371,32238,"47.49%"],["Rajiv Gautam","MALE","42","GEN","AAAP","Broom",724,13,737,"1.09%"],["Ramesh Chand","MALE","71","GEN","BSP","Elephant",339,2,341,"0.50%"],["NOTA","-","-","-","NOTA","NOTA",234,6,240,"0.35%"],["Chander Mohan","MALE","37","GEN","IND","Computer",185,0,185,"0.27%"],["Kamal Kumar","MALE","33","SC","IND","Camera",160,2,162,"0.24%"]] },
+      45: { electors: 86934, total: 66808, turnout: "76.85%", rows: [["Davinder Kumar Bhutto","MALE","49","GEN","INC","Hand",35956,680,36636,"54.84%"],["Virender Kanwar","MALE","58","GEN","BJP","Lotus",28503,554,29057,"43.49%"],["Anil Mankotia","MALE","39","GEN","AAAP","Broom",570,26,596,"0.89%"],["NOTA","-","-","-","NOTA","NOTA",377,1,378,"0.57%"],["Capt. Jaidyal Singh Pal","MALE","67","SC","IND","Coconut farm",139,2,141,"0.21%"]] },
+      46: { electors: 80977, total: 60501, turnout: "74.71%", rows: [["Jeet Ram Katwal","MALE","66","SC","BJP","Lotus",27433,835,28268,"46.72%"],["Vivek Kumar","MALE","41","SC","INC","Hand",21940,529,22469,"37.14%"],["Raj Kumar Kaundal","MALE","51","SC","IND","Apple",8180,178,8358,"13.81%"],["Sudhir Kumar Suman","MALE","38","SC","AAAP","Broom",402,25,427,"0.71%"],["Manoj Kumar","MALE","55","SC","RTRYDVBHMP","Flute",280,2,282,"0.47%"],["NOTA","-","-","-","NOTA","NOTA",242,4,246,"0.41%"],["Amar Nath","MALE","61","SC","BSP","Elephant",241,4,245,"0.40%"],["Jitender Pal","MALE","48","SC","IND","Batsman",204,2,206,"0.34%"]] },
+      47: { electors: 90144, total: 68092, turnout: "75.54%", rows: [["Rajesh Dharmani","MALE","50","GEN","INC","Hand",34019,1359,35378,"51.96%"],["Rajinder Garg","MALE","56","GEN","BJP","Lotus",28843,924,29767,"43.72%"],["Rakesh Kumar Chopra","MALE","57","GEN","AAAP","Broom",1595,38,1633,"2.40%"],["Yogesh Thakur","MALE","42","GEN","RTRYDVBHMP","Flute",456,11,467,"0.69%"],["Prem Lal Banga","MALE","67","SC","BSP","Elephant",315,4,319,"0.47%"],["NOTA","-","-","-","NOTA","NOTA",235,7,242,"0.36%"],["Manohar Lal","MALE","49","GEN","IND","Gas cylinder",123,5,128,"0.19%"],["Varun Kumar Thakur","MALE","35","GEN","IND","Rubber stamp",88,1,89,"0.13%"],["Nand Lal","MALE","63","GEN","IND","Basket of fruits",66,3,69,"0.10%"]] },
+      48: { electors: 83903, total: 64877, turnout: "77.32%", rows: [["Trilok Jamwal","MALE","48","GEN","BJP","Lotus",30373,615,30988,"47.76%"],["Bumber Thakur","MALE","55","GEN","INC","Hand",29977,735,30712,"47.34%"],["Subhash Sharma","MALE","51","GEN","IND","Apple",1470,29,1499,"2.31%"],["Amar Singh","MALE","49","GEN","AAAP","Broom",380,8,388,"0.60%"],["Puja Pal","FEMALE","44","GEN","RTRYDVBHMP","Flute",361,6,367,"0.57%"],["Amar Nath","MALE","60","SC","BSP","Elephant",302,4,306,"0.47%"],["NOTA","-","-","-","NOTA","NOTA",269,1,270,"0.42%"],["Bal Ram","MALE","47","GEN","SWAP","Diamond",154,0,154,"0.24%"],["Lata Chandel","FEMALE","47","GEN","IND","Computer",108,2,110,"0.17%"],["Piyush Kanga","MALE","26","GEN","IND","Camera",81,2,83,"0.13%"]] },
+      49: { electors: 75176, total: 62254, turnout: "82.81%", rows: [["Randhir Sharma","MALE","58","GEN","BJP","Lotus",28878,525,29403,"47.23%"],["Ram Lal Thakur","MALE","71","GEN","INC","Hand",28733,499,29232,"46.96%"],["Deepak Kumar","MALE","33","GEN","RTRYDVBHMP","Flute",2099,15,2114,"3.40%"],["Narinder Singh","MALE","41","GEN","AAAP","Broom",648,5,653,"1.05%"],["Bhag Singh","MALE","62","ST","CPI","Ears of corn & sickle",622,5,627,"1.01%"],["NOTA","-","-","-","NOTA","NOTA",221,4,225,"0.36%"]] },
+      50: { electors: 95788, total: 73536, turnout: "76.77%", rows: [["Sanjay","MALE","57","GEN","INC","Hand",29804,1093,30897,"42.02%"],["Rajender","MALE","53","GEN","IND","Scissors",25547,528,26075,"35.46%"],["Govind Ram","MALE","66","GEN","BJP","Lotus",13031,413,13444,"18.28%"],["Jai Dev Singh","MALE","42","GEN","RTRYDVBHMP","Flute",1722,25,1747,"2.38%"],["NOTA","-","-","-","NOTA","NOTA",464,2,466,"0.63%"],["Jeet Ram","MALE","40","GEN","AAAP","Broom",307,9,316,"0.43%"],["Kamlesh","MALE","28","SC","BSP","Elephant",299,7,306,"0.42%"],["Sanjay Kumar","MALE","40","GEN","IND","Air conditioner",282,3,285,"0.39%"]] },
+      51: { electors: 91955, total: 75101, turnout: "81.67%", rows: [["K. L. Thakur","MALE","62","GEN","IND","T.V. Remote",33053,374,33427,"44.51%"],["Hardeep Singh Bawa","MALE","43","GEN","INC","Hand",19783,380,20163,"26.85%"],["Lakhwinder Singh Rana","MALE","54","GEN","BJP","Lotus",17008,265,17273,"23.00%"],["Jagdish Chand","MALE","37","GEN","RTRYDVBHMP","Flute",1140,6,1146,"1.53%"],["Dharam Pal","MALE","49","ST","AAAP","Broom",1101,7,1108,"1.48%"],["NOTA","-","-","-","NOTA","NOTA",590,0,590,"0.79%"],["Paras Bains","MALE","40","SC","BSP","Elephant",552,3,555,"0.74%"],["Jagpal Singh Rana","MALE","41","GEN","IND","Scissors",531,3,534,"0.71%"],["Kishori Lal","MALE","45","GEN","SWAP","Telephone",304,1,305,"0.41%"]] },
+      52: { electors: 71948, total: 61744, turnout: "85.82%", rows: [["Ram Kumar","MALE","53","GEN","INC","Hand",31630,408,32038,"51.89%"],["Paramjeet Singh Pammi","MALE","57","GEN","BJP","Lotus",24931,296,25227,"40.86%"],["Des Raj Chauhan","MALE","48","SC","IND","Batsman",1871,24,1895,"3.07%"],["Balwant Singh","MALE","53","GEN","RTRYDVBHMP","Flute",1421,4,1425,"2.31%"],["Swarn Singh Saini","MALE","55","GEN","AAAP","Broom",655,4,659,"1.07%"],["Nagender Chand","MALE","34","SC","BSP","Elephant",273,3,276,"0.45%"],["NOTA","-","-","-","NOTA","NOTA",222,2,224,"0.36%"]] },
+      53: { electors: 86333, total: 58385, turnout: "67.63%", rows: [["Dhani Ram Shandil","MALE","82","SC","INC","Hand",29523,566,30089,"51.54%"],["Rajesh Kashyap","MALE","59","SC","BJP","Lotus",25887,344,26231,"44.93%"],["Anju","FEMALE","41","SC","AAAP","Broom",1094,14,1108,"1.90%"],["NOTA","-","-","-","NOTA","NOTA",632,2,634,"1.09%"],["Rajinder","MALE","58","SC","BSP","Elephant",317,6,323,"0.55%"]] },
+      54: { electors: 68932, total: 54125, turnout: "78.52%", rows: [["Vinod Sultanpuri","MALE","40","SC","INC","Hand",27908,292,28200,"52.10%"],["Rajiv Saizal","MALE","51","SC","BJP","Lotus",21225,207,21432,"39.60%"],["Harmel Singh","MALE","59","SC","AAAP","Broom",1796,13,1809,"3.34%"],["Rajeev Kumar Kaundel","MALE","41","SC","RTRYDVBHMP","Flute",1666,11,1677,"3.10%"],["NOTA","-","-","-","NOTA","NOTA",347,1,348,"0.64%"],["Om Prakash","MALE","41","SC","IND","Helicopter",327,4,331,"0.61%"],["Rajinder","MALE","57","SC","HIMJKP","Apple",211,0,211,"0.39%"],["Ram Rattan","MALE","64","SC","BSP","Elephant",116,1,117,"0.22%"]] },
+      55: { electors: 77181, total: 61450, turnout: "79.62%", rows: [["Reena","FEMALE","38","SC","BJP","Lotus",20630,585,21215,"34.52%"],["Dayal Pyari","FEMALE","43","SC","INC","Hand",16837,521,17358,"28.25%"],["Gangu Ram Musafir","MALE","77","SC","IND","Bat",12946,241,13187,"21.46%"],["Susheel Kumar Bhrigu","MALE","55","SC","RTRYDVBHMP","Flute",8013,100,8113,"13.20%"],["Ajay Singh","MALE","40","SC","AAAP","Broom",552,16,568,"0.92%"],["Ashish Kumar","MALE","40","SC","CPI(M)","Hammer, sickle & star",537,6,543,"0.88%"],["NOTA","-","-","-","NOTA","NOTA",464,2,466,"0.76%"]] },
+      56: { electors: 85818, total: 70475, turnout: "82.12%", rows: [["Ajay Solanki","MALE","51","GEN","INC","Hand",34545,746,35291,"50.08%"],["Dr. Rajeev Bindal","MALE","67","GEN","BJP","Lotus",33057,595,33652,"47.75%"],["NOTA","-","-","-","NOTA","NOTA",468,2,470,"0.67%"],["Sunil Sharma","MALE","40","GEN","AAAP","Broom",381,6,387,"0.55%"],["Salender Singh","MALE","37","GEN","RTRYDVBHMP","Flute",295,2,297,"0.42%"],["Ayodhya Prasad Verma","MALE","58","GEN","BSP","Elephant",258,2,260,"0.37%"],["Ramjan","MALE","34","GEN","IND","Football",117,1,118,"0.17%"]] },
+      57: { electors: 74365, total: 59687, turnout: "80.26%", rows: [["Vinay Kumar","MALE","44","SC","INC","Hand",27846,796,28642,"47.99%"],["Narain Singh","MALE","56","SC","BJP","Lotus",27126,656,27782,"46.55%"],["Jagmohan Singh","MALE","55","SC","RTRYDVBHMP","Flute",2074,18,2092,"3.50%"],["Ram Kishan","MALE","59","SC","AAAP","Broom",674,12,686,"1.15%"],["NOTA","-","-","-","NOTA","NOTA",482,3,485,"0.81%"]] },
+      58: { electors: 85540, total: 66075, turnout: "77.24%", rows: [["Sukh Ram Chaudhary","MALE","58","GEN","BJP","Lotus",30585,423,31008,"46.93%"],["Kirnesh Jung","MALE","65","GEN","INC","Hand",22104,308,22412,"33.92%"],["Manish Thakur","MALE","42","GEN","AAAP","Broom",5058,32,5090,"7.70%"],["Manish Tomar","MALE","47","GEN","IND","Apple",3384,33,3417,"5.17%"],["Roshan Lal Chaudhary","MALE","57","GEN","IND","Scissors",1860,12,1872,"2.83%"],["Suneel Chaudhary","MALE","39","GEN","IND","Helicopter",891,5,896,"1.36%"],["NOTA","-","-","-","NOTA","NOTA",493,2,495,"0.75%"],["Ashwani Verma","MALE","58","GEN","RTRYDVBHMP","Flute",366,1,367,"0.56%"],["Rameshwar Sharma","MALE","60","GEN","IND","Battery torch",314,1,315,"0.48%"],["Seema","FEMALE","38","SC","BSP","Elephant",194,9,203,"0.31%"]] },
+      59: { electors: 76343, total: 65271, turnout: "85.50%", rows: [["Harshwardhan Chauhan","MALE","58","GEN","INC","Hand",31430,663,32093,"49.17%"],["Baldev Singh","MALE","51","GEN","BJP","Lotus",31019,692,31711,"48.58%"],["NOTA","-","-","-","NOTA","NOTA",523,2,525,"0.80%"],["Naathu Ram Chauhan","MALE","44","GEN","AAAP","Broom",479,9,488,"0.75%"],["Suresh Kumar","MALE","41","GEN","RTRYDVBHMP","Flute",452,2,454,"0.70%"]] },
+      60: { electors: 81782, total: 62227, turnout: "76.09%", rows: [["Sh. Balbir Singh Verma","MALE","52","GEN","BJP","Lotus",25493,380,25873,"41.58%"],["Sh. Rajneesh Kimta","MALE","49","GEN","INC","Hand",20351,489,20840,"33.49%"],["Dr. Subhash Chand Manglate","MALE","50","GEN","IND","Gas cylinder",13452,254,13706,"22.03%"],["NOTA","-","-","-","NOTA","NOTA",548,2,550,"0.88%"],["Sh. Ashok Kumar","MALE","41","GEN","IND","Apple",459,4,463,"0.74%"],["Sh. Uday Singhta","MALE","45","GEN","AAAP","Broom",406,7,413,"0.66%"],["Bhagat Lal","MALE","41","SC","BSP","Elephant",382,0,382,"0.61%"]] },
+      61: { electors: 86236, total: 65980, turnout: "76.51%", rows: [["Kuldeep Singh Rathore","MALE","62","GEN","INC","Hand",18709,738,19447,"29.47%"],["Ajay Shyam","MALE","40","GEN","BJP","Lotus",13809,369,14178,"21.49%"],["Indu Varma","FEMALE","60","GEN","IND","Apple",13635,213,13848,"20.99%"],["Rakesh Singha","MALE","66","GEN","CPI(M)","Hammer, sickle & star",12003,207,12210,"18.51%"],["Vijay Pal Khachi","MALE","65","GEN","IND","Batsman",4408,168,4576,"6.94%"],["Amit Mehta","MALE","38","GEN","IND","Peas",573,8,581,"0.88%"],["Attar Singh Chandel","MALE","69","GEN","AAAP","Broom",473,14,487,"0.74%"],["NOTA","-","-","-","NOTA","NOTA",347,2,349,"0.53%"],["Jia Lal Sadhak","MALE","61","SC","BSP","Elephant",298,6,304,"0.46%"]] },
+      62: { electors: 67017, total: 46470, turnout: "69.34%", rows: [["Anirudh Singh","MALE","45","GEN","INC","Hand",25251,508,25759,"55.43%"],["Suresh Bhardwaj","MALE","70","GEN","BJP","Lotus",16820,284,17104,"36.81%"],["Kuldip Singh Tanwar","MALE","65","GEN","CPI(M)","Hammer, sickle & star",2635,35,2670,"5.75%"],["NOTA","-","-","-","NOTA","NOTA",332,3,335,"0.72%"],["Dr. Rajesh Chanana","MALE","54","GEN","AAAP","Broom",306,1,307,"0.66%"],["Kameshwar","MALE","62","SC","BSP","Elephant",155,4,159,"0.34%"],["Ram Prakash","MALE","36","GEN","RTRYDVBHMP","Flute",133,3,136,"0.29%"]] },
+      63: { electors: 48608, total: 30778, turnout: "63.32%", rows: [["Harish Janartha","MALE","57","GEN","INC","Hand",15576,227,15803,"51.35%"],["Sanjay Sood","MALE","57","GEN","BJP","Lotus",12566,200,12766,"41.48%"],["Tikender Singh Panwar","MALE","50","GEN","CPI(M)","Hammer, sickle & star",1386,14,1400,"4.55%"],["Chaman Rakesh Azta","MALE","52","GEN","AAAP","Broom",327,1,328,"1.07%"],["NOTA","-","-","-","NOTA","NOTA",236,1,237,"0.77%"],["Abhishek Barowalia","MALE","38","GEN","IND","Diamond",120,0,120,"0.39%"],["Kalyan Singh","MALE","38","GEN","RTRYDVBHMP","Flute",74,4,78,"0.25%"],["Rajesh Kumar Gill","MALE","56","SC","BSP","Elephant",44,2,46,"0.15%"]] },
+      64: { electors: 78294, total: 58597, turnout: "74.84%", rows: [["Vikramaditya Singh","MALE","33","GEN","INC","Hand",34334,935,35269,"60.19%"],["Ravi Kumar Mehta","MALE","50","GEN","BJP","Lotus",20915,494,21409,"36.54%"],["Puran Dutt","MALE","42","GEN","RTRYDVBHMP","Flute",904,11,915,"1.56%"],["NOTA","-","-","-","NOTA","NOTA",288,5,293,"0.50%"],["Balvinder Kumar Singh","MALE","45","GEN","BSP","Elephant",266,5,271,"0.46%"],["Prem Kumar","MALE","56","GEN","AAAP","Broom",240,4,244,"0.42%"],["Praveen Kumar","MALE","38","GEN","IND","Diamond",195,1,196,"0.33%"]] },
+      65: { electors: 73362, total: 59627, turnout: "81.28%", rows: [["Rohit Thakur","MALE","48","GEN","INC","Hand",30362,1031,31393,"52.65%"],["Chetan Singh Bragta","MALE","45","GEN","BJP","Lotus",25796,528,26324,"44.15%"],["Vishal Shankta","MALE","51","GEN","CPI(M)","Hammer, sickle & star",1215,41,1256,"2.11%"],["Ram Pal","MALE","37","SC","BSP","Elephant",237,2,239,"0.40%"],["NOTA","-","-","-","NOTA","NOTA",186,1,187,"0.31%"],["Shrikant Chauhan","MALE","38","GEN","AAAP","Broom",161,2,163,"0.27%"],["Suman Kadam","FEMALE","34","GEN","IND","Bat",64,1,65,"0.11%"]] },
+      66: { electors: 77215, total: 57871, turnout: "74.95%", rows: [["Nand Lal","MALE","68","SC","INC","Hand",27458,939,28397,"49.07%"],["Kaul Singh","MALE","37","SC","BJP","Lotus",27315,515,27830,"48.09%"],["Uday Singh","MALE","47","SC","AAAP","Broom",690,16,706,"1.22%"],["Desh Raj","MALE","34","SC","BSP","Elephant",439,5,444,"0.77%"],["NOTA","-","-","-","NOTA","NOTA",371,6,377,"0.65%"],["Pritam Dev","MALE","56","SC","IND","Apple",116,1,117,"0.20%"]] },
+      67: { electors: 75253, total: 55454, turnout: "73.69%", rows: [["Mohan Lal Brakta","MALE","57","SC","INC","Hand",33344,983,34327,"61.90%"],["Shashi Bala","FEMALE","40","SC","BJP","Lotus",14676,312,14988,"27.03%"],["Rajender Singh","MALE","50","SC","IND","Apple",3510,87,3597,"6.49%"],["Ashwani Kumar","MALE","31","SC","AAAP","Broom",1379,21,1400,"2.52%"],["Prakash Andta","MALE","54","SC","BSP","Elephant",510,10,520,"0.94%"],["NOTA","-","-","-","NOTA","NOTA",410,3,413,"0.74%"],["Narender Singh","MALE","36","SC","RTRYDVBHMP","Flute",207,2,209,"0.38%"]] },
+      68: { electors: 60289, total: 44085, turnout: "73.12%", rows: [["Jagat Singh Negi","MALE","65","ST","INC","Hand",20208,488,20696,"46.95%"],["Surat Negi","MALE","50","ST","BJP","Lotus",13515,217,13732,"31.15%"],["Tejwant Singh Negi","MALE","61","ST","IND","Apple",8412,162,8574,"19.45%"],["Tersem Singh","MALE","38","ST","AAAP","Broom",567,13,580,"1.32%"],["Anil Kapoor","MALE","34","ST","BSP","Elephant",277,3,280,"0.64%"],["NOTA","-","-","-","NOTA","NOTA",218,5,223,"0.51%"]] }
+    };
+
+    const ROLE_DEFS = [
+      { key: "admin", label: "Admin" },
+      { key: "employee", label: "Employee" },
+      { key: "field", label: "Field Team" },
+      { key: "social", label: "Social Media Team" },
+      { key: "volunteer", label: "Volunteer" },
+      { key: "candidate", label: "Candidate (Client)" }
+    ];
+
+    let selectedLoginRole = "admin";
+    let currentUser = null;
+    let generatedOtp = "";
+    let pollPendingVoteTarget = null;
+    let pollGeneratedOtp = "";
+    let otherCandGeneratedOtp = "";
+    let otherCandVerifiedMobile = "";
+    let resElectionType = "VS";
+    let resSelectedYear = "2022";
+    let resSelectedSeatIdx = 62;
+
+    function getJSON(k, fallback) {
+      try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fallback; } catch { return fallback; }
+    }
+    function setJSON(k, v) { localStorage.setItem(k, JSON.stringify(v)); }
+    function escapeHtml(s) {
+      return String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+    }
+    function todayISO() { return new Date().toISOString().slice(0, 10); }
+
+    function showToast(msg, type = "info") {
+      const box = document.getElementById("toast-container");
+      if (!box) return;
+      const div = document.createElement("div");
+      const color = type === "success" ? "bg-emerald-600" : type === "error" ? "bg-rose-600" : "bg-slate-900";
+      div.className = `${color} text-white px-4 py-3 rounded-2xl shadow-xl text-xs font-bold pointer-events-auto transition`;
+      div.textContent = msg;
+      box.appendChild(div);
+      setTimeout(() => div.remove(), 3500);
+    }
+
+    function openModal(html) {
+      const modal = document.getElementById("global-modal");
+      const content = document.getElementById("global-modal-content");
+      if (!modal || !content) return;
+      content.innerHTML = html;
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeModal() {
+      const modal = document.getElementById("global-modal");
+      if (!modal) return;
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function navigateTo(page) {
+      ["home", "login", "results", "voting", "tools", "booking", "portal"].forEach(p => {
+        document.getElementById(`page-${p}`)?.classList.add("hidden-page");
+      });
+      document.getElementById(`page-${page}`)?.classList.remove("hidden-page");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (page === "home") renderHomeLivePollDashboard();
+      if (page === "results") { renderResultYearButtons(); renderResultSeatButtons(); renderDetailedResult(); renderResultsTable(); }
+      if (page === "voting") { populatePollSeatDropdown(); renderPublicPoll(); }
+      if (page === "booking") populateBookingSeatDropdown();
+      if (page === "portal") renderPortalWorkspace();
+    }
+
+    function openLoginPage() {
+      renderLoginRoleButtons();
+      navigateTo("login");
+    }
+
+    function seedDefaults() {
+      if (!localStorage.getItem(STORAGE_KEYS.roleUsers)) {
+        setJSON(STORAGE_KEYS.roleUsers, [
+          { role: "Employee", username: "emp1", password: "123", constituency: "Shimla" },
+          { role: "Field Team", username: "field1", password: "123", constituency: "Shimla" },
+          { role: "Social Media Team", username: "social1", password: "123", constituency: "Shimla" },
+          { role: "Candidate (Client)", username: "cand1", password: "123", constituency: "Shimla" },
+          { role: "Volunteer", username: "vol1", password: "123", constituency: "Shimla" }
+        ]);
+      }
+      if (!localStorage.getItem(STORAGE_KEYS.fieldReports)) {
+        setJSON(STORAGE_KEYS.fieldReports, [
+          { id: "FR-1001", date: todayISO(), constituency: "Shimla", panchayat: "Mashobra", village: "Bhekalti", booth: "12", lead2022: "INC", lead2024: "BJP", createdBy: "field1", status: "pending_employee", remarks: ["Booth level meeting karwani hai"] }
+        ]);
+      }
+      if (!localStorage.getItem(STORAGE_KEYS.messages)) {
+        setJSON(STORAGE_KEYS.messages, [
+          { id: "M-1", constituency: "Shimla", from: "Admin", role: "Admin", to: "All", text: "Welcome to Shimla campaign workspace!", time: new Date().toLocaleString() }
+        ]);
+      }
+      if (!localStorage.getItem(STORAGE_KEYS.volunteerApps)) setJSON(STORAGE_KEYS.volunteerApps, []);
+      if (!localStorage.getItem(STORAGE_KEYS.verifiedMobileLogs)) setJSON(STORAGE_KEYS.verifiedMobileLogs, []);
+      if (!localStorage.getItem(STORAGE_KEYS.campaignBookings)) setJSON(STORAGE_KEYS.campaignBookings, []);
+      if (!localStorage.getItem(STORAGE_KEYS.pendingPolls)) setJSON(STORAGE_KEYS.pendingPolls, []);
+      if (!localStorage.getItem(STORAGE_KEYS.pollVotes)) {
+        const initVotes = {};
+        HP_SEATS.forEach((s, i) => {
+          const full = ECI_2022_FULL[i + 1];
+          const top2 = full && full.rows
+            ? full.rows.filter(r => r[4] !== "NOTA").slice(0, 2)
+            : [];
+          if (top2.length >= 2) {
+            initVotes[s[0]] = top2.map(r => ({
+              name: r[0],
+              party: r[4],
+              votes: 0,
+              isNew: false
+            }));
+          } else {
+            const oppParty = s[2] === "BJP" ? "INC" : "BJP";
+            initVotes[s[0]] = [
+              { name: s[3], party: s[2], votes: 0, isNew: false },
+              { name: `${oppParty} Candidate`, party: oppParty, votes: 0, isNew: false }
+            ];
+          }
+        });
+        setJSON(STORAGE_KEYS.pollVotes, initVotes);
+      }
+      if (!localStorage.getItem(STORAGE_KEYS.volunteerTaskSheet)) {
+        setJSON(STORAGE_KEYS.volunteerTaskSheet, {
+          headline: "Daily Volunteer Tasks (Admin Managed)",
+          columns: ["Task", "Area / Booth", "Target", "Status"],
+          rows: [["Door-to-Door Pamphlet", "Ward 4", "50 Houses", "Pending"]]
+        });
+      }
+    }
+
+    function addVerifiedMobileLog(entry) {
+      const logs = getJSON(STORAGE_KEYS.verifiedMobileLogs, []);
+      logs.unshift({ ...entry, time: new Date().toLocaleString() });
+      setJSON(STORAGE_KEYS.verifiedMobileLogs, logs);
+    }
+
+    function renderHomeDistricts() {}
+
+    function renderHomeLivePollDashboard() {
+      const box = document.getElementById("home-live-poll-dashboard");
+      const totalVotesEl = document.getElementById("home-live-total-votes");
+      const breakdownEl = document.getElementById("home-live-result-breakdown");
+      const allVotes = getJSON(STORAGE_KEYS.pollVotes, {});
+      const pending = getJSON(STORAGE_KEYS.pendingPolls, []);
+
+      let bjp = 0, inc = 0, ind = 0, other = 0, newCount = pending.length;
+      let vTotal = 0, vBjp = 0, vInc = 0, vInd = 0, vOther = 0;
+
+      Object.values(allVotes).forEach(list => {
+        (list || []).forEach(c => {
+          const p = (c.party || "").toUpperCase();
+          const votes = Number(c.votes) || 0;
+          vTotal += votes;
+          if (c.isNew) newCount++;
+          if (p === "BJP") { bjp++; vBjp += votes; }
+          else if (p === "INC") { inc++; vInc += votes; }
+          else if (p === "IND") { ind++; vInd += votes; }
+          else { other++; vOther += votes; }
+        });
+      });
+
+      if (box) {
+        const cards = [
+          { label: "BJP Candidates", count: bjp, cls: "bg-orange-50 border-orange-200 text-orange-800" },
+          { label: "INC Candidates", count: inc, cls: "bg-sky-50 border-sky-200 text-sky-800" },
+          { label: "Independent Candidates", count: ind, cls: "bg-purple-50 border-purple-200 text-purple-800" },
+          { label: "Other Party Candidates", count: other, cls: "bg-slate-50 border-slate-200 text-slate-800" },
+          { label: "New Candidates", count: newCount, cls: "bg-emerald-50 border-emerald-200 text-emerald-800" }
+        ];
+        box.innerHTML = cards.map(c => `
+          <button type="button" onclick="navigateTo('voting')" class="text-left p-5 rounded-3xl border-2 ${c.cls} shadow-sm hover:scale-[1.02] transition cursor-pointer">
+            <div class="text-xs sm:text-sm font-black uppercase tracking-wide">${escapeHtml(c.label)}</div>
+            <div class="text-3xl sm:text-4xl font-black mt-2">${c.count}</div>
+          </button>
+        `).join("");
+      }
+
+      if (totalVotesEl) totalVotesEl.textContent = vTotal.toLocaleString();
+      if (breakdownEl) {
+        breakdownEl.innerHTML = `
+          <div class="rounded-2xl bg-white/10 p-2"><div class="font-bold text-orange-300">BJP</div><div class="font-black text-sm mt-0.5">${vBjp}</div></div>
+          <div class="rounded-2xl bg-white/10 p-2"><div class="font-bold text-sky-300">INC</div><div class="font-black text-sm mt-0.5">${vInc}</div></div>
+          <div class="rounded-2xl bg-white/10 p-2"><div class="font-bold text-purple-300">IND</div><div class="font-black text-sm mt-0.5">${vInd}</div></div>
+          <div class="rounded-2xl bg-white/10 p-2"><div class="font-bold text-slate-300">Other</div><div class="font-black text-sm mt-0.5">${vOther}</div></div>
+        `;
+      }
+    }
+
+    function renderLoginRoleButtons() {
+      const grid = document.getElementById("login-role-grid");
+      if (!grid) return;
+      grid.innerHTML = ROLE_DEFS.map(r => `
+        <button type="button" onclick="selectLoginRole('${r.key}')" class="p-3 rounded-2xl border text-xs font-black transition ${selectedLoginRole === r.key ? 'bg-slate-900 text-white border-slate-900 shadow' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}">
+          ${escapeHtml(r.label)}
+        </button>
+      `).join("");
+      document.getElementById("volunteer-new-user-box")?.classList.toggle("hidden", selectedLoginRole !== "volunteer");
+    }
+
+    function selectLoginRole(roleKey) {
+      selectedLoginRole = roleKey;
+      renderLoginRoleButtons();
+    }
+
+    function toggleLoginPassword(btn) {
+      const inp = document.getElementById("login-password");
+      if (!inp) return;
+      inp.type = inp.type === "password" ? "text" : "password";
+      btn.textContent = inp.type === "password" ? "Show" : "Hide";
+    }
+
+    function handleLoginSubmit(e) {
+      e.preventDefault();
+      const u = (document.getElementById("login-username")?.value || "").trim();
+      const p = (document.getElementById("login-password")?.value || "").trim();
+      if (selectedLoginRole === "admin" && u === "admin" && p === "admin123") {
+        currentUser = { role: "Admin", username: "admin", constituency: "All 68 Seats" };
+      } else {
+        const users = getJSON(STORAGE_KEYS.roleUsers, []);
+        const found = users.find(x => x.username === u && x.password === p);
+        if (!found) { showToast("Galat Username ya Password!", "error"); return; }
+        currentUser = found;
+      }
+      document.getElementById("header-login-btn")?.classList.add("hidden");
+      document.getElementById("header-portal-btn")?.classList.remove("hidden");
+      document.getElementById("header-logout-btn")?.classList.remove("hidden");
+      showToast(`Welcome ${currentUser.username}!`, "success");
+      navigateTo("portal");
+    }
+
+    function logoutUser() {
+      currentUser = null;
+      document.getElementById("header-login-btn")?.classList.remove("hidden");
+      document.getElementById("header-portal-btn")?.classList.add("hidden");
+      document.getElementById("header-logout-btn")?.classList.add("hidden");
+      showToast("Logout ho gaya.", "info");
+      navigateTo("home");
+    }
+
+    function openVolunteerOtpFlow() {
+      document.getElementById("login-form")?.classList.add("hidden");
+      document.getElementById("volunteer-otp-section")?.classList.remove("hidden");
+    }
+
+    function closeVolunteerOtpFlow() {
+      document.getElementById("volunteer-otp-section")?.classList.add("hidden");
+      document.getElementById("login-form")?.classList.remove("hidden");
+    }
+
+    function sendVolunteerOtp() {
+      const mobile = (document.getElementById("vol-otp-mobile")?.value || "").trim();
+      if (!/^\d{10}$/.test(mobile)) { showToast("Sahi 10-digit mobile number daalein!", "error"); return; }
+      generatedOtp = String(Math.floor(1000 + Math.random() * 9000));
+      document.getElementById("vol-otp-verify-box")?.classList.remove("hidden");
+      document.getElementById("vol-otp-hint").textContent = `Demo OTP: ${generatedOtp}`;
+      showToast("OTP sent!", "success");
+    }
+
+    function verifyVolunteerOtp() {
+      const mobile = (document.getElementById("vol-otp-mobile")?.value || "").trim();
+      const code = (document.getElementById("vol-otp-code")?.value || "").trim();
+      if (!generatedOtp || code !== generatedOtp) { showToast("Galat OTP!", "error"); return; }
+      const apps = getJSON(STORAGE_KEYS.volunteerApps, []);
+      apps.unshift({ mobile, time: new Date().toLocaleString() });
+      setJSON(STORAGE_KEYS.volunteerApps, apps);
+      addVerifiedMobileLog({ type: "Volunteer New User", mobile, seat: "", detail: "OTP verified signup" });
+      showToast("Mobile verified! Admin ko request bhej di gayi hai.", "success");
+      closeVolunteerOtpFlow();
+    }
+
+    function selectResultElectionType(type) {
+      resElectionType = type;
+      resSelectedYear = type === "VS" ? "2022" : "2024";
+      resSelectedSeatIdx = 0;
+      document.getElementById("res-type-vs").className = `p-4 rounded-2xl border text-left transition ${type === "VS" ? "bg-slate-900 text-white border-slate-900 shadow" : "bg-slate-50 text-slate-800 border-slate-200 hover:bg-slate-100"}`;
+      document.getElementById("res-type-ls").className = `p-4 rounded-2xl border text-left transition ${type === "LS" ? "bg-slate-900 text-white border-slate-900 shadow" : "bg-slate-50 text-slate-800 border-slate-200 hover:bg-slate-100"}`;
+      document.getElementById("res-seat-heading").textContent = type === "VS" ? "3. Select Vidhansabha Seat (68 Seats)" : "3. Select Loksabha Seat (4 Seats)";
+      renderResultYearButtons();
+      renderResultSeatButtons();
+      renderDetailedResult();
+    }
+
+    function renderResultYearButtons() {
+      const box = document.getElementById("res-year-buttons");
+      if (!box) return;
+      const years = resElectionType === "VS" ? ["2022","2017","2012","2007","2003","1998"] : ["2024","2019","2014","2009","2004"];
+      box.innerHTML = years.map(y => `
+        <button type="button" onclick="resSelectedYear='${y}';renderResultYearButtons();renderDetailedResult()" class="px-4 py-2 rounded-xl text-xs font-black border transition ${resSelectedYear === y ? 'bg-sky-600 text-white border-sky-600' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}">${y}</button>
+      `).join("");
+    }
+
+    function renderResultSeatButtons() {
+      const dd = document.getElementById("res-seat-dropdown");
+      if (!dd) return;
+      const q = (document.getElementById("res-seat-filter")?.value || "").toLowerCase().trim();
+      if (resElectionType === "VS") {
+        dd.innerHTML = HP_SEATS.map((s, i) => ({ s, i, label: `${i + 1}. ${s[0]} (${s[1]})` }))
+          .filter(x => !q || x.label.toLowerCase().includes(q))
+          .map(x => `<option value="${x.i}" ${x.i === resSelectedSeatIdx ? 'selected' : ''}>${escapeHtml(x.label)}</option>`).join("");
+      } else {
+        dd.innerHTML = LS_SEATS.map((s, i) => ({ s, i, label: s[0] }))
+          .filter(x => !q || x.label.toLowerCase().includes(q))
+          .map(x => `<option value="${x.i}" ${x.i === resSelectedSeatIdx ? 'selected' : ''}>${escapeHtml(x.label)}</option>`).join("");
+      }
+    }
+
+    function onResultSeatDropdownChange(val) {
+      resSelectedSeatIdx = Number(val) || 0;
+      renderDetailedResult();
+    }
+
+    function renderDetailedResult() {
+      const box = document.getElementById("detailed-result-box");
+      if (!box) return;
+      if (resElectionType === "VS") {
+        const seatNo = resSelectedSeatIdx + 1;
+        const s = HP_SEATS[resSelectedSeatIdx] || HP_SEATS[0];
+        const full = resSelectedYear === "2022" ? ECI_2022_FULL[seatNo] : null;
+        if (full && full.rows && full.rows.length > 0) {
+          box.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+              <div>
+                <div class="text-xs font-black text-sky-700 uppercase">Vidhansabha #${seatNo} &bull; ${resSelectedYear} ECI Official Result</div>
+                <h3 class="text-xl font-black text-slate-900">${seatNo}. ${escapeHtml(s[0])} (${escapeHtml(s[1])})</h3>
+              </div>
+              <div class="flex flex-wrap gap-2 text-xs font-black">
+                <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-800">Electors: ${Number(full.electors).toLocaleString()}</span>
+                <span class="px-3 py-1 rounded-full bg-sky-100 text-sky-800">Total Votes: ${Number(full.total).toLocaleString()}</span>
+                <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800">Turnout: ${escapeHtml(full.turnout)}</span>
+              </div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs text-left">
+                <thead class="bg-slate-900 text-white">
+                  <tr>
+                    <th class="p-2.5">#</th>
+                    <th class="p-2.5">Candidate Name</th>
+                    <th class="p-2.5">Sex / Age</th>
+                    <th class="p-2.5">Cat.</th>
+                    <th class="p-2.5">Party</th>
+                    <th class="p-2.5">Symbol</th>
+                    <th class="p-2.5 text-right">General</th>
+                    <th class="p-2.5 text-right">Postal</th>
+                    <th class="p-2.5 text-right">Total Votes</th>
+                    <th class="p-2.5 text-right">% Share</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${full.rows.map((r, i) => `
+                    <tr class="border-b border-slate-100 ${i === 0 ? 'bg-emerald-50/70' : 'hover:bg-slate-50'}">
+                      <td class="p-2.5 font-black">${i + 1}</td>
+                      <td class="p-2.5 font-bold text-slate-900">${escapeHtml(r[0])}${i === 0 ? ' <span class="ml-1 px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[9px] font-black">WINNER</span>' : ''}</td>
+                      <td class="p-2.5 text-slate-600">${escapeHtml(r[1])} / ${escapeHtml(r[2])}</td>
+                      <td class="p-2.5 text-slate-600">${escapeHtml(r[3])}</td>
+                      <td class="p-2.5 font-black text-sky-700">${escapeHtml(r[4])}</td>
+                      <td class="p-2.5 text-slate-600">${escapeHtml(r[5])}</td>
+                      <td class="p-2.5 text-right">${Number(r[6]).toLocaleString()}</td>
+                      <td class="p-2.5 text-right">${Number(r[7]).toLocaleString()}</td>
+                      <td class="p-2.5 text-right font-black text-slate-900">${Number(r[8]).toLocaleString()}</td>
+                      <td class="p-2.5 text-right font-black text-emerald-700">${escapeHtml(r[9])}</td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          `;
+        } else {
+          box.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+              <div>
+                <div class="text-xs font-black text-sky-700 uppercase">Vidhansabha #${seatNo} &bull; ${resSelectedYear}</div>
+                <h3 class="text-xl font-black text-slate-900">${seatNo}. ${escapeHtml(s[0])} (${escapeHtml(s[1])})</h3>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-black">Winner: ${escapeHtml(s[2])}</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200"><div class="text-slate-500 font-bold">Winner Candidate</div><div class="text-base font-black text-slate-900 mt-1">${escapeHtml(s[3])}</div></div>
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200"><div class="text-slate-500 font-bold">Winning Party</div><div class="text-base font-black text-sky-700 mt-1">${escapeHtml(s[2])}</div></div>
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200"><div class="text-slate-500 font-bold">Winning Margin</div><div class="text-base font-black text-emerald-700 mt-1">${Number(s[4]).toLocaleString()} Votes</div></div>
+            </div>
+          `;
+        }
+      } else {
+        const ls = LS_SEATS[resSelectedSeatIdx] || LS_SEATS[0];
+        box.innerHTML = `
+          <div class="text-xs font-black text-sky-700 uppercase">Loksabha &bull; ${resSelectedYear}</div>
+          <h3 class="text-xl font-black text-slate-900">${escapeHtml(ls[0])}</h3>
+          <p class="text-xs text-slate-600">Parliamentary constituency summary for ${resSelectedYear}.</p>
+        `;
+      }
+    }
+
+    function renderResultsTable() {
+      const q = (document.getElementById("results-search")?.value || "").toLowerCase().trim();
+      const wrap = document.getElementById("results-table-wrap");
+      const hint = document.getElementById("results-empty-hint");
+      const tbody = document.getElementById("results-tbody");
+      if (!tbody || !wrap || !hint) return;
+      if (!q) { wrap.classList.add("hidden"); hint.classList.remove("hidden"); return; }
+      hint.classList.add("hidden");
+      wrap.classList.remove("hidden");
+      tbody.innerHTML = HP_SEATS.map((s, i) => ({ s, i }))
+        .filter(x => `${x.i + 1} ${x.s[0]} ${x.s[1]} ${x.s[2]} ${x.s[3]}`.toLowerCase().includes(q))
+        .map(x => `
+          <tr class="border-b border-slate-100 hover:bg-slate-50">
+            <td class="p-3 font-black">${x.i + 1}</td>
+            <td class="p-3 font-bold">${x.i + 1}. ${escapeHtml(x.s[0])}</td>
+            <td class="p-3">${escapeHtml(x.s[1])}</td>
+            <td class="p-3 font-black text-sky-700">${escapeHtml(x.s[2])}</td>
+            <td class="p-3 font-semibold">${escapeHtml(x.s[3])}</td>
+            <td class="p-3 text-right font-black">${Number(x.s[4]).toLocaleString()}</td>
+          </tr>
+        `).join("");
+    }
+
+    function populatePollSeatDropdown() {
+      const dd = document.getElementById("poll-seat-select");
+      if (!dd || dd.options.length > 0) return;
+      dd.innerHTML = HP_SEATS.map((s, i) => `<option value="${escapeHtml(s[0])}" ${s[0] === "Shimla" ? "selected" : ""}>${i + 1}. ${escapeHtml(s[0])} (${escapeHtml(s[1])})</option>`).join("");
+    }
+
+    function ensurePollCandidates(seat) {
+      const allVotes = getJSON(STORAGE_KEYS.pollVotes, {});
+      if (!allVotes[seat] || allVotes[seat].length === 0) {
+        const s = HP_SEATS.find(x => x[0] === seat) || HP_SEATS[62];
+        const oppParty = s[2] === "BJP" ? "INC" : "BJP";
+        allVotes[seat] = [
+          { name: s[3], party: s[2], votes: 0 },
+          { name: `${oppParty} Candidate`, party: oppParty, votes: 0 }
+        ];
+        setJSON(STORAGE_KEYS.pollVotes, allVotes);
+      }
+      return allVotes[seat];
+    }
+
+    function renderPublicPoll() {
+      const dd = document.getElementById("poll-seat-select");
+      const box = document.getElementById("public-poll-container");
+      if (!dd || !box) return;
+      const seat = dd.value || "Shimla";
+      const list = ensurePollCandidates(seat);
+      const total = list.reduce((sum, c) => sum + (Number(c.votes) || 0), 0);
+      box.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <h3 class="text-lg font-black text-slate-900">${escapeHtml(seat)} Live Poll</h3>
+          <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-black">Live Percentage View</span>
+        </div>
+        <div class="space-y-3">
+          ${list.map((c, idx) => {
+            const pct = total > 0 ? Math.round(((Number(c.votes) || 0) / total) * 100) : 0;
+            return `
+              <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <div class="font-black text-sm text-slate-900">${idx + 1}. ${escapeHtml(c.name)} <span class="text-xs text-sky-700">(${escapeHtml(c.party)})</span></div>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <span class="text-sm font-black text-slate-900">${pct}%</span>
+                    <button type="button" onclick="attemptPollVote('${escapeHtml(seat)}', ${idx})" class="px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black shadow transition">Vote</button>
+                  </div>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-slate-200 overflow-hidden">
+                  <div class="h-full bg-emerald-500 rounded-full transition-all" style="width:${pct}%"></div>
+                </div>
+              </div>
+            `;
+          }).join("")}
+          <button type="button" onclick="openOtherCandidateModal('${escapeHtml(seat)}')" class="w-full py-3.5 rounded-2xl border-2 border-dashed border-indigo-300 bg-indigo-50/50 hover:bg-indigo-50 text-indigo-800 text-xs sm:text-sm font-black transition">
+            ${list.length + 1}. Other (Naya Candidate Add Karein)
+          </button>
+        </div>
+      `;
+    }
+
+    function openNewFieldReportModal() {
+      openModal(`
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <h3 class="text-lg font-black text-slate-900">New Field Report</h3>
+          <button onclick="closeModal()" class="text-xs font-black text-slate-500 hover:text-slate-900">Close</button>
+        </div>
+        <form onsubmit="submitFieldReport(event)" class="space-y-3 text-xs">
+          <input id="fr-panchayat" required placeholder="Panchayat Name" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 font-semibold" />
+          <input id="fr-village" required placeholder="Village Name" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 font-semibold" />
+          <input id="fr-booth" required placeholder="Booth Number" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 font-semibold" />
+          <select id="fr-lead" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 font-bold"><option>INC</option><option>BJP</option><option>IND</option></select>
+          <textarea id="fr-remark" rows="3" placeholder="Ground remark..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 font-semibold"></textarea>
+          <button type="submit" class="w-full py-3 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-black">Save Field Report</button>
+        </form>
+      `);
+    }
+
+    function attemptPollVote(seat, idx) {
+      const deviceVotedMap = getJSON(STORAGE_KEYS.pollDeviceVotes, {});
+      if (!deviceVotedMap[seat]) {
+        const allVotes = getJSON(STORAGE_KEYS.pollVotes, {});
+        if (!allVotes[seat] || !allVotes[seat][idx]) return;
+        allVotes[seat][idx].votes = (Number(allVotes[seat][idx].votes) || 0) + 1;
+        setJSON(STORAGE_KEYS.pollVotes, allVotes);
+        deviceVotedMap[seat] = true;
+        setJSON(STORAGE_KEYS.pollDeviceVotes, deviceVotedMap);
+        showToast(`Aapka vote ${allVotes[seat][idx].name} ko record ho gaya!`, "success");
+        renderPublicPoll();
+        return;
+      }
+
+      pollPendingVoteTarget = { seat, idx };
+      pollGeneratedOtp = "";
+      openModal(`
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <h3 class="text-lg font-black text-slate-900">Mobile OTP Verification Required</h3>
+          <button onclick="closeModal()" class="text-xs font-black text-slate-500 hover:text-slate-900">Close</button>
+        </div>
+        <p class="text-xs text-slate-600">Is device se <strong>${escapeHtml(seat)}</strong> mein 1 vote pehle hi ho chuka hai. Dobara vote karne ke liye apna mobile number OTP se verify karein.</p>
+        <div class="space-y-3 text-xs">
+          <div class="flex gap-2">
+            <input id="poll-otp-mobile" type="tel" maxlength="10" placeholder="10-digit Mobile Number" class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 font-semibold" />
+            <button type="button" onclick="sendPollVoteOtp()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black">Send OTP</button>
+          </div>
+          <div id="poll-otp-verify-area" class="hidden space-y-2">
+            <div class="flex gap-2">
+              <input id="poll-otp-code" type="text" maxlength="4" placeholder="Enter 4-digit OTP" class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 font-semibold" />
+              <button type="button" onclick="confirmPollVoteWithOtp()" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-black">Verify & Vote</button>
+            </div>
+            <p id="poll-otp-hint" class="text-[11px] font-bold text-emerald-700"></p>
+          </div>
+        </div>
+      `);
+    }
+
+    function sendPollVoteOtp() {
+      const mobile = (document.getElementById("poll-otp-mobile")?.value || "").trim();
+      if (!/^\d{10}$/.test(mobile)) {
+        showToast("Sahi 10-digit mobile number daalein!", "error");
+        return;
+      }
+      const seat = pollPendingVoteTarget?.seat || "";
+      const mobileMap = getJSON(STORAGE_KEYS.pollMobileVotes, {});
+      if (mobileMap[`${seat}__${mobile}`]) {
+        showToast("Is mobile number se pehle hi vote ho chuka hai!", "error");
+        return;
+      }
+      pollGeneratedOtp = String(Math.floor(1000 + Math.random() * 9000));
+      document.getElementById("poll-otp-verify-area")?.classList.remove("hidden");
+      const hint = document.getElementById("poll-otp-hint");
+      if (hint) hint.textContent = `Demo OTP: ${pollGeneratedOtp}`;
+      showToast("OTP sent successfully!", "success");
+    }
+
+    function confirmPollVoteWithOtp() {
+      const mobile = (document.getElementById("poll-otp-mobile")?.value || "").trim();
+      const code = (document.getElementById("poll-otp-code")?.value || "").trim();
+      if (!pollPendingVoteTarget) return;
+      if (code !== pollGeneratedOtp || !pollGeneratedOtp) {
+        showToast("Galat OTP!", "error");
+        return;
+      }
+      const { seat, idx } = pollPendingVoteTarget;
+      const mobileMap = getJSON(STORAGE_KEYS.pollMobileVotes, {});
+      if (mobileMap[`${seat}__${mobile}`]) {
+        showToast("Is mobile number se pehle hi vote ho chuka hai!", "error");
+        closeModal();
+        return;
+      }
+      const allVotes = getJSON(STORAGE_KEYS.pollVotes, {});
+      if (allVotes[seat] && allVotes[seat][idx]) {
+        allVotes[seat][idx].votes = (Number(allVotes[seat][idx].votes) || 0) + 1;
+        setJSON(STORAGE_KEYS.pollVotes, allVotes);
+        mobileMap[`${seat}__${mobile}`] = true;
+        setJSON(STORAGE_KEYS.pollMobileVotes, mobileMap);
+        addVerifiedMobileLog({
+          type: "Live Poll Vote (OTP)",
+          mobile,
+          seat,
+          detail: `Voted for ${allVotes[seat][idx].name} (${allVotes[seat][idx].party})`
+        });
+        showToast(`OTP verified! Aapka vote ${allVotes[seat][idx].name} ko record ho gaya.`, "success");
+      }
+      pollPendingVoteTarget = null;
+      pollGeneratedOtp = "";
+      closeModal();
+      renderPublicPoll();
+    }
+
+    function openOtherCandidateModal(seat) {
+      otherCandGeneratedOtp = "";
+      otherCandVerifiedMobile = "";
+      openModal(`
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <h3 class="text-lg font-black text-slate-900">Request Other Candidate (${escapeHtml(seat)})</h3>
+          <button onclick="closeModal()" class="text-xs font-black text-slate-500 hover:text-slate-900">Close</button>
+        </div>
+        <form onsubmit="submitOtherCandidateRequest(event, '${escapeHtml(seat)}')" class="space-y-3 text-xs">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Candidate Name</label>
+            <input id="other-cand-name" required placeholder="e.g. Rajesh Kumar" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 font-semibold" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Party</label>
+            <select id="other-cand-party" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 font-bold">
+              <option value="IND">IND (Independent)</option>
+              <option value="BJP">BJP</option>
+              <option value="INC">INC</option>
+              <option value="AAP">AAP</option>
+              <option value="CPI(M)">CPI(M)</option>
+              <option value="BSP">BSP</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-2.5">
+            <div class="font-black text-emerald-900">Mobile Number Verification (Required)</div>
+            <div class="flex gap-2">
+              <input id="other-cand-mobile" type="tel" maxlength="10" placeholder="10-digit Mobile Number" class="flex-1 px-3.5 py-2 rounded-xl border border-emerald-300 bg-white font-semibold" />
+              <button type="button" onclick="sendOtherCandOtp()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black whitespace-nowrap">Send OTP</button>
+            </div>
+            <div id="other-cand-otp-box" class="hidden space-y-2">
+              <div class="flex gap-2">
+                <input id="other-cand-otp-code" type="text" maxlength="4" placeholder="Enter 4-digit OTP" class="flex-1 px-3.5 py-2 rounded-xl border border-emerald-300 bg-white font-semibold" />
+                <button type="button" onclick="verifyOtherCandOtp()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-black whitespace-nowrap">Verify OTP</button>
+              </div>
+              <p id="other-cand-otp-hint" class="text-[11px] font-bold text-emerald-700"></p>
+            </div>
+            <div id="other-cand-verified-badge" class="hidden text-[11px] font-black text-emerald-800"></div>
+          </div>
+
+          <p class="text-[11px] text-slate-500">Submit karne se pehle mobile number OTP se verify hona zaroori hai. Admin approval ke baad candidate list mein add hoga.</p>
+          <button type="submit" id="other-cand-submit-btn" disabled class="w-full py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-black shadow transition">Verify Mobile First to Submit</button>
+        </form>
+      `);
+    }
+
+    function sendOtherCandOtp() {
+      const mobile = (document.getElementById("other-cand-mobile")?.value || "").trim();
+      if (!/^\d{10}$/.test(mobile)) {
+        showToast("Sahi 10-digit mobile number daalein!", "error");
+        return;
+      }
+      otherCandGeneratedOtp = String(Math.floor(1000 + Math.random() * 9000));
+      otherCandVerifiedMobile = "";
+      document.getElementById("other-cand-otp-box")?.classList.remove("hidden");
+      const hint = document.getElementById("other-cand-otp-hint");
+      if (hint) hint.textContent = `Demo OTP: ${otherCandGeneratedOtp}`;
+      showToast("OTP sent successfully!", "success");
+    }
+
+    function verifyOtherCandOtp() {
+      const mobile = (document.getElementById("other-cand-mobile")?.value || "").trim();
+      const code = (document.getElementById("other-cand-otp-code")?.value || "").trim();
+      if (!otherCandGeneratedOtp || code !== otherCandGeneratedOtp) {
+        showToast("Galat OTP!", "error");
+        return;
+      }
+      otherCandVerifiedMobile = mobile;
+      const badge = document.getElementById("other-cand-verified-badge");
+      if (badge) {
+        badge.textContent = `Verified Mobile: ${mobile}`;
+        badge.classList.remove("hidden");
+      }
+      document.getElementById("other-cand-otp-box")?.classList.add("hidden");
+      const btn = document.getElementById("other-cand-submit-btn");
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = "Submit Request to Admin";
+      }
+      showToast("Mobile number verified!", "success");
+    }
+
+    function submitOtherCandidateRequest(e, seat) {
+      e.preventDefault();
+      if (!otherCandVerifiedMobile) {
+        showToast("Pehle mobile number OTP se verify karein!", "error");
+        return;
+      }
+      const name = (document.getElementById("other-cand-name")?.value || "").trim();
+      const party = (document.getElementById("other-cand-party")?.value || "IND").trim();
+      if (!name) return;
+      const pending = getJSON(STORAGE_KEYS.pendingPolls, []);
+      pending.unshift({
+        id: "PR-" + Date.now(),
+        seat,
+        name,
+        party,
+        mobile: otherCandVerifiedMobile,
+        time: new Date().toLocaleString()
+      });
+      setJSON(STORAGE_KEYS.pendingPolls, pending);
+      addVerifiedMobileLog({
+        type: "Live Poll Candidate Add",
+        mobile: otherCandVerifiedMobile,
+        seat,
+        detail: `Added candidate: ${name} (${party})`
+      });
+      otherCandGeneratedOtp = "";
+      otherCandVerifiedMobile = "";
+      closeModal();
+      showToast("Candidate request Admin ko bhej di gayi hai!", "success");
+    }
+
+    function approvePendingPollCandidate(id) {
+      const pending = getJSON(STORAGE_KEYS.pendingPolls, []);
+      const idx = pending.findIndex(p => p.id === id);
+      if (idx === -1) return;
+      const req = pending[idx];
+      const list = ensurePollCandidates(req.seat);
+      const allVotes = getJSON(STORAGE_KEYS.pollVotes, {});
+      const existing = list.find(c => c.name.toLowerCase() === req.name.toLowerCase() && c.party === req.party);
+      if (existing) {
+        existing.votes = (Number(existing.votes) || 0) + 1;
+      } else {
+        list.push({ name: req.name, party: req.party, votes: 1, isNew: true });
+      }
+      allVotes[req.seat] = list;
+      setJSON(STORAGE_KEYS.pollVotes, allVotes);
+      pending.splice(idx, 1);
+      setJSON(STORAGE_KEYS.pendingPolls, pending);
+      showToast(`${req.name} (${req.party}) ko ${req.seat} poll mein add kar diya gaya!`, "success");
+      renderHomeLivePollDashboard();
+      renderPortalWorkspace();
+    }
+
+    function rejectPendingPollCandidate(id) {
+      const pending = getJSON(STORAGE_KEYS.pendingPolls, []).filter(p => p.id !== id);
+      setJSON(STORAGE_KEYS.pendingPolls, pending);
+      showToast("Candidate request reject kar di gayi.", "info");
+      renderPortalWorkspace();
+    }
+
+    function renderPortalWorkspace() {
+      const box = document.getElementById("page-portal");
+      if (!box || !currentUser) return;
+      const reports = getJSON(STORAGE_KEYS.fieldReports, []);
+      const messages = getJSON(STORAGE_KEYS.messages, []);
+      const users = getJSON(STORAGE_KEYS.roleUsers, []);
+      const volApps = getJSON(STORAGE_KEYS.volunteerApps, []);
+      const pendingPolls = getJSON(STORAGE_KEYS.pendingPolls, []);
+      const verifiedLogs = getJSON(STORAGE_KEYS.verifiedMobileLogs, []);
+      const bookings = getJSON(STORAGE_KEYS.campaignBookings, []);
+      const tasks = getJSON(STORAGE_KEYS.volunteerTaskSheet, { headline: "Tasks", columns: [], rows: [] });
+
+      box.innerHTML = `
+        <div class="bg-gradient-to-r from-slate-900 to-sky-900 text-white rounded-3xl p-6 shadow-xl flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <div class="text-[11px] font-bold text-sky-300 uppercase tracking-wider">${escapeHtml(currentUser.role)} Workspace</div>
+            <h2 class="text-2xl font-black mt-0.5">Welcome, ${escapeHtml(currentUser.username)}</h2>
+            <p class="text-xs text-slate-300 mt-1">Assigned Constituency: <strong>${escapeHtml(currentUser.constituency || "Shimla")}</strong></p>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="openNewFieldReportModal()" class="px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-white text-xs font-black shadow transition">+ New Field Report</button>
+            <button onclick="logoutUser()" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-black shadow transition">Logout</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm">
+            <div class="text-xs font-bold text-slate-500">Field Reports</div>
+            <div class="text-3xl font-black text-slate-900 mt-1">${reports.length}</div>
+          </div>
+          <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm">
+            <div class="text-xs font-bold text-slate-500">Active Team Accounts</div>
+            <div class="text-3xl font-black text-sky-600 mt-1">${users.length}</div>
+          </div>
+          <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm">
+            <div class="text-xs font-bold text-slate-500">Volunteer OTP Requests</div>
+            <div class="text-3xl font-black text-emerald-600 mt-1">${volApps.length}</div>
+          </div>
+        </div>
+
+        ${currentUser.role === "Admin" ? `
+        <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-black text-slate-900">Campaign Bookings (Survey / Social Media / Execution)</h3>
+            <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] font-black">${bookings.length} Bookings</span>
+          </div>
+          <div class="space-y-2 max-h-64 overflow-y-auto">
+            ${bookings.map(b => `
+              <div class="p-3.5 rounded-2xl bg-amber-50/60 border border-amber-200 text-xs space-y-1">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-black text-slate-900">${escapeHtml(b.name)} (${escapeHtml(b.party)}) &bull; <span class="text-amber-800">${escapeHtml(b.mobile)}</span></span>
+                  <span class="px-2 py-0.5 rounded-full bg-slate-900 text-white text-[10px] font-black">${escapeHtml(b.seat)}</span>
+                </div>
+                <div class="font-bold text-slate-700">Services: ${escapeHtml((b.services || []).join(", "))}</div>
+                <div class="text-slate-600">Budget: ${escapeHtml(b.budget)} ${b.startDate ? '&bull; Start: ' + escapeHtml(b.startDate) : ''} &bull; ${escapeHtml(b.time || '')}</div>
+                ${b.notes ? `<div class="text-slate-600 italic">"${escapeHtml(b.notes)}"</div>` : ''}
+              </div>
+            `).join("") || `<div class="text-xs text-slate-500">Abhi koi campaign booking request nahi aayi hai.</div>`}
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-black text-slate-900">Volunteer New User OTP Signups</h3>
+              <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-black">${volApps.length} Mobile</span>
+            </div>
+            <div class="space-y-2 max-h-60 overflow-y-auto">
+              ${volApps.map(v => `
+                <div class="p-3 rounded-2xl bg-emerald-50/70 border border-emerald-200 text-xs flex items-center justify-between gap-2">
+                  <div>
+                    <div class="font-black text-emerald-900">${escapeHtml(v.mobile)}</div>
+                    <div class="text-[11px] text-emerald-700 font-semibold">Volunteer New User Signup &bull; ${escapeHtml(v.time || '')}</div>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-black">OTP Verified</span>
+                </div>
+              `).join("") || `<div class="text-xs text-slate-500">Abhi koi volunteer OTP signup nahi hua hai.</div>`}
+            </div>
+          </div>
+
+          <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-black text-slate-900">Live Poll Verified Mobile Logs</h3>
+              <span class="px-2.5 py-1 rounded-full bg-sky-100 text-sky-800 text-[11px] font-black">${verifiedLogs.filter(l => l.type !== 'Volunteer New User').length} Logs</span>
+            </div>
+            <div class="space-y-2 max-h-60 overflow-y-auto">
+              ${verifiedLogs.filter(l => l.type !== 'Volunteer New User').map(l => `
+                <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 text-xs space-y-0.5">
+                  <div class="flex items-center justify-between">
+                    <span class="font-black text-slate-900">${escapeHtml(l.mobile)}</span>
+                    <span class="px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[10px] font-black">${escapeHtml(l.type)}</span>
+                  </div>
+                  <div class="text-slate-600 font-semibold">${escapeHtml(l.seat || '')} ${l.seat ? '&bull;' : ''} ${escapeHtml(l.detail || '')}</div>
+                  <div class="text-[10px] text-slate-400">${escapeHtml(l.time || '')}</div>
+                </div>
+              `).join("") || `<div class="text-xs text-slate-500">Abhi koi live poll mobile verification log nahi hai.</div>`}
+            </div>
+          </div>
+        </div>
+        ` : ''}
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm space-y-3">
+            <h3 class="text-base font-black text-slate-900">Recent Field Reports</h3>
+            <div class="space-y-2 max-h-80 overflow-y-auto">
+              ${reports.map(r => `
+                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs space-y-1">
+                  <div class="flex justify-between font-black">
+                    <span>${escapeHtml(r.panchayat)} — ${escapeHtml(r.village)} (Booth ${escapeHtml(r.booth)})</span>
+                    <span class="text-sky-700">${escapeHtml(r.status)}</span>
+                  </div>
+                  <div class="text-slate-600">${escapeHtml(r.constituency)} &bull; ${escapeHtml(r.date)} &bull; By ${escapeHtml(r.createdBy)}</div>
+                </div>
+              `).join("") || `<div class="text-xs text-slate-500">Abhi koi report nahi hai.</div>`}
+            </div>
+          </div>
+
+          <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm space-y-3">
+            <h3 class="text-base font-black text-slate-900">Team Notice Board & Tasks</h3>
+            <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200 text-xs">
+              <div class="font-black text-amber-900">${escapeHtml(tasks.headline)}</div>
+              <div class="text-amber-800 mt-1">${(tasks.rows || []).map(row => row.join(" • ")).join("<br>")}</div>
+            </div>
+            <div class="space-y-2 max-h-48 overflow-y-auto">
+              ${messages.map(m => `
+                <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 text-xs">
+                  <div class="font-black text-slate-800">${escapeHtml(m.from)} <span class="text-[10px] text-slate-500">(${escapeHtml(m.time)})</span></div>
+                  <div class="text-slate-700 mt-0.5">${escapeHtml(m.text)}</div>
+                </div>
+              `).join("")}
+            </div>
+            <div class="flex gap-2">
+              <input id="portal-msg-input" type="text" placeholder="Type a notice or update..." class="flex-1 px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs" />
+              <button onclick="sendPortalMessage()" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-black">Send</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function sendPortalMessage() {
+      const input = document.getElementById("portal-msg-input");
+      const text = (input?.value || "").trim();
+      if (!text || !currentUser) return;
+      const msgs = getJSON(STORAGE_KEYS.messages, []);
+      msgs.unshift({
+        id: "M-" + Date.now(),
+        constituency: currentUser.constituency || "Shimla",
+        from: currentUser.username,
+        role: currentUser.role,
+        to: "All",
+        text,
+        time: new Date().toLocaleString()
+      });
+      setJSON(STORAGE_KEYS.messages, msgs);
+      showToast("Message post ho gaya!", "success");
+      renderPortalWorkspace();
+    }
+
+    function openOutreachTool(tab) {
+      navigateTo("tools");
+      const waCard = document.getElementById("tool-card-wa");
+      const vcCard = document.getElementById("tool-card-vc");
+      const waBtn = document.getElementById("tab-wa-btn");
+      const vcBtn = document.getElementById("tab-vc-btn");
+      if (tab === "vc") {
+        waCard?.classList.add("hidden");
+        vcCard?.classList.remove("hidden");
+        if (vcBtn) vcBtn.className = "px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-black shadow transition";
+        if (waBtn) waBtn.className = "px-4 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-black transition";
+      } else {
+        vcCard?.classList.add("hidden");
+        waCard?.classList.remove("hidden");
+        if (waBtn) waBtn.className = "px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-black shadow transition";
+        if (vcBtn) vcBtn.className = "px-4 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-black transition";
+      }
+    }
+
+    function parsePhoneList(raw) {
+      return raw.split(/[\n,;]+/).map(s => s.trim()).filter(Boolean);
+    }
+
+    function parseValid10DigitPhones(raw) {
+      return raw.split(/[\n,;\s]+/).map(s => s.replace(/\D/g, "")).filter(n => n.length === 10);
+    }
+
+    function updateNumberCount(textareaId, badgeId, limit) {
+      const el = document.getElementById(textareaId);
+      const badge = document.getElementById(badgeId);
+      if (!el || !badge) return;
+      const list = parseValid10DigitPhones(el.value);
+      badge.textContent = `${list.length.toLocaleString()} / ${limit.toLocaleString()} Valid Numbers`;
+      if (list.length > limit) {
+        badge.className = "px-3 py-1 rounded-full bg-rose-100 border border-rose-300 text-rose-800 text-xs font-black";
+      } else {
+        badge.className = textareaId.startsWith("wa")
+          ? "px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-black"
+          : "px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-800 text-xs font-black";
+      }
+      if (textareaId === "wa-phones") {
+        const costBadge = document.getElementById("wa-cost-badge");
+        if (costBadge) {
+          const totalRs = list.length * 0.18;
+          costBadge.textContent = `Total Rate: ₹${totalRs.toFixed(2)}`;
+        }
+      } else if (textareaId === "vc-phones") {
+        const costBadge = document.getElementById("vc-cost-badge");
+        if (costBadge) {
+          const callType = document.querySelector('input[name="vc-call-type"]:checked')?.value || "simple";
+          const rate = callType === "survey" ? 0.22 : 0.16;
+          const totalRs = list.length * rate;
+          costBadge.textContent = `Total Rate: ₹${totalRs.toFixed(2)}`;
+        }
+      }
+    }
+
+    function openCampaignContactModal(title, summaryText) {
+      const ownerMobile = "858054405";
+      openModal(`
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <h3 class="text-lg font-black text-slate-900">${escapeHtml(title)}</h3>
+          <button onclick="closeModal()" class="text-xs font-black text-slate-500 hover:text-slate-900">Close</button>
+        </div>
+        <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs font-semibold text-emerald-900">
+          ${escapeHtml(summaryText)}
+        </div>
+        <div class="text-center space-y-2 py-2">
+          <div class="text-xs font-bold text-slate-500 uppercase tracking-wider">Campaign Start Karne Ke Liye Sampark Karein</div>
+          <div class="text-3xl font-black text-slate-900 tracking-wide">${ownerMobile}</div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+          <a href="tel:${ownerMobile}" class="w-full py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-center text-sm font-black shadow transition">Call Now (${ownerMobile})</a>
+          <a href="https://wa.me/91${ownerMobile}?text=${encodeURIComponent(summaryText)}" target="_blank" rel="noopener" class="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-center text-sm font-black shadow transition">WhatsApp Now</a>
+        </div>
+      `);
+    }
+
+    function validateWaAttachment(input) {
+      const info = document.getElementById("wa-attachment-info");
+      const file = input?.files?.[0];
+      if (!file) {
+        if (info) info.textContent = "Koi file selected nahi hai.";
+        return;
+      }
+      const sizeMB = file.size / (1024 * 1024);
+      if (sizeMB > 10) {
+        input.value = "";
+        if (info) {
+          info.textContent = `File bahut badi hai (${sizeMB.toFixed(2)} MB). 10 MB se kam file select karein.`;
+          info.className = "text-[11px] font-bold text-rose-600";
+        }
+        showToast("Attachment 10 MB se chhota hona chahiye!", "error");
+        return;
+      }
+      if (info) {
+        info.textContent = `Selected: ${file.name} (${sizeMB.toFixed(2)} MB)`;
+        info.className = "text-[11px] font-bold text-emerald-700";
+      }
+    }
+
+    function submitBulkWhatsApp(e) {
+      e.preventDefault();
+      const nums = parseValid10DigitPhones(document.getElementById("wa-phones")?.value || "");
+      const msg = (document.getElementById("wa-msg")?.value || "").trim();
+      const file = document.getElementById("wa-attachment")?.files?.[0];
+      if (nums.length === 0) {
+        showToast("Kam se kam 1 valid 10-digit mobile number daalein!", "error");
+        return;
+      }
+      if (nums.length > 50000) {
+        showToast("Maximum 50,000 mobile numbers hi allowed hain!", "error");
+        return;
+      }
+      if (!msg) {
+        showToast("Message text likhein!", "error");
+        return;
+      }
+      if (!file) {
+        showToast("Video / Reel / Photo attachment (max 10 MB) zaroori hai!", "error");
+        return;
+      }
+      const totalCost = (nums.length * 0.18).toFixed(2);
+      const summary = `Bulk WhatsApp Request: ${nums.length.toLocaleString()} valid 10-digit numbers | Total Rate: ₹${totalCost} | Attachment: ${file.name}`;
+      showToast(`Bulk WhatsApp ready! Total Rate: ₹${totalCost}`, "success");
+      openCampaignContactModal("Bulk WhatsApp Request Submitted", summary);
+    }
+
+    function validateVcAudio(input) {
+      const info = document.getElementById("vc-audio-info");
+      const file = input?.files?.[0];
+      if (!file) {
+        if (info) info.textContent = "Koi audio clip selected nahi hai.";
+        return;
+      }
+      const audio = document.createElement("audio");
+      audio.preload = "metadata";
+      audio.onloadedmetadata = function () {
+        URL.revokeObjectURL(audio.src);
+        const dur = audio.duration;
+        if (dur > 30.5) {
+          input.value = "";
+          if (info) {
+            info.textContent = `Audio ${Math.round(dur)} sec ki hai. Maximum 30 seconds allowed hai.`;
+            info.className = "text-[11px] font-bold text-rose-600";
+          }
+          showToast("Audio clip 30 seconds se zyada nahi honi chahiye!", "error");
+        } else {
+          if (info) {
+            info.textContent = `Selected: ${file.name} (${Math.round(dur)} sec)`;
+            info.className = "text-[11px] font-bold text-indigo-700";
+          }
+        }
+      };
+      audio.onerror = function () {
+        if (info) {
+          info.textContent = `Selected: ${file.name}`;
+          info.className = "text-[11px] font-bold text-indigo-700";
+        }
+      };
+      audio.src = URL.createObjectURL(file);
+    }
+
+    function toggleSurveyOptions() {
+      const selected = document.querySelector('input[name="vc-call-type"]:checked')?.value;
+      const box = document.getElementById("vc-survey-range-box");
+      if (box) {
+        if (selected === "survey") box.classList.remove("hidden");
+        else box.classList.add("hidden");
+      }
+      updateNumberCount("vc-phones", "vc-num-count", 50000);
+    }
+
+    function submitBulkVoiceCall(e) {
+      e.preventDefault();
+      const nums = parseValid10DigitPhones(document.getElementById("vc-phones")?.value || "");
+      const file = document.getElementById("vc-audio")?.files?.[0];
+      const callType = document.querySelector('input[name="vc-call-type"]:checked')?.value || "simple";
+      const maxOpt = document.getElementById("vc-survey-max")?.value || "3";
+      if (nums.length === 0) {
+        showToast("Kam se kam 1 valid 10-digit mobile number daalein!", "error");
+        return;
+      }
+      if (nums.length > 50000) {
+        showToast("Maximum 50,000 mobile numbers hi allowed hain!", "error");
+        return;
+      }
+      if (!file) {
+        showToast("30-second audio clip upload karein!", "error");
+        return;
+      }
+      const rate = callType === "survey" ? 0.22 : 0.16;
+      const totalCost = (nums.length * rate).toFixed(2);
+      const label = callType === "survey" ? `Survey Call (1 se ${maxOpt} options)` : "Simple Call";
+      const summary = `${label} Request: ${nums.length.toLocaleString()} valid 10-digit numbers | Total Rate: ₹${totalCost} | Audio: ${file.name}`;
+      showToast(`${label} ready! Total Rate: ₹${totalCost}`, "success");
+      openCampaignContactModal("Bulk Voice / Survey Call Submitted", summary);
+    }
+
+    function submitFieldReport(e) {
+      e.preventDefault();
+      const reports = getJSON(STORAGE_KEYS.fieldReports, []);
+      reports.unshift({
+        id: "FR-" + Date.now(),
+        date: todayISO(),
+        constituency: currentUser?.constituency || "Shimla",
+        panchayat: document.getElementById("fr-panchayat").value.trim(),
+        village: document.getElementById("fr-village").value.trim(),
+        booth: document.getElementById("fr-booth").value.trim(),
+        lead2022: "INC",
+        lead2024: document.getElementById("fr-lead").value,
+        createdBy: currentUser?.username || "field",
+        status: "pending_employee",
+        remarks: [document.getElementById("fr-remark").value.trim()]
+      });
+      setJSON(STORAGE_KEYS.fieldReports, reports);
+      closeModal();
+      showToast("Field report save ho gayi!", "success");
+      renderPortalWorkspace();
+    }
+
+    function populateBookingSeatDropdown() {
+      const dd = document.getElementById("bk-seat");
+      if (!dd || dd.options.length > 0) return;
+      dd.innerHTML = HP_SEATS.map((s, i) => `<option value="${i + 1}. ${escapeHtml(s[0])} (${escapeHtml(s[1])})">${i + 1}. ${escapeHtml(s[0])} (${escapeHtml(s[1])})</option>`).join("");
+    }
+
+    function submitCampaignBooking(e) {
+      e.preventDefault();
+      const name = (document.getElementById("bk-name")?.value || "").trim();
+      const mobile = (document.getElementById("bk-mobile")?.value || "").trim();
+      const seat = document.getElementById("bk-seat")?.value || "";
+      const party = document.getElementById("bk-party")?.value || "IND";
+      const startDate = document.getElementById("bk-date")?.value || "";
+      const budget = document.getElementById("bk-budget")?.value || "";
+      const notes = (document.getElementById("bk-notes")?.value || "").trim();
+      const services = Array.from(document.querySelectorAll('input[name="booking-service"]:checked')).map(el => el.value);
+
+      if (!/^\d{10}$/.test(mobile)) {
+        showToast("Sahi 10-digit mobile number daalein!", "error");
+        return;
+      }
+      if (services.length === 0) {
+        showToast("Kam se kam 1 service select karein!", "error");
+        return;
+      }
+
+      const bookings = getJSON(STORAGE_KEYS.campaignBookings, []);
+      bookings.unshift({
+        id: "BK-" + Date.now(),
+        name,
+        mobile,
+        seat,
+        party,
+        startDate,
+        budget,
+        notes,
+        services,
+        time: new Date().toLocaleString()
+      });
+      setJSON(STORAGE_KEYS.campaignBookings, bookings);
+
+      const summary = `Campaign Booking: ${name} (${party}) | ${seat} | Services: ${services.join(", ")} | Budget: ${budget}`;
+      showToast("Campaign booking request submit ho gayi!", "success");
+      e.target.reset();
+      openCampaignContactModal("Campaign Booking Submitted", summary);
+    }
+
+    window.onload = function () {
+      seedDefaults();
+      renderHomeDistricts();
+      renderHomeLivePollDashboard();
+      renderLoginRoleButtons();
+    };
+  </script>
+</body>
+</html>
