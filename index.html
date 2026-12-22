@@ -24,8 +24,8 @@
   <div id="global-modal" class="fixed inset-0 z-[9990] bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4">
     <div id="global-modal-content" class="bg-white rounded-3xl shadow-2xl border border-slate-200 max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 space-y-4"></div>
   </div>
-
-  <!-- Header -->
+  <!-- Invisible reCAPTCHA container for Firebase Real SMS OTP -->
+  <div id="firebase-recaptcha-container"></div>
   <header class="sticky top-0 z-50 bg-slate-950 text-white border-b border-slate-800 shadow-lg">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
       <button onclick="navigateTo('home')" class="flex items-center gap-2.5 text-left group">
@@ -213,7 +213,7 @@
           </div>
           <div id="vol-otp-verify-box" class="hidden space-y-2">
             <div class="flex gap-2">
-              <input id="vol-otp-code" type="text" maxlength="4" placeholder="Enter 4-digit OTP" class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm font-semibold text-slate-900" />
+              <input id="vol-otp-code" type="text" maxlength="6" placeholder="Enter 6-digit SMS OTP" class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm font-semibold text-slate-900" />
               <button type="button" onclick="verifyVolunteerOtp()" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-black transition">Verify & Continue</button>
             </div>
             <p id="vol-otp-hint" class="text-[11px] font-bold text-emerald-700"></p>
@@ -584,7 +584,7 @@
   <!-- Firebase Live Database & Auth Integration -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getAuth, signInAnonymously, RecaptchaVerifier, signInWithPhoneNumber } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -600,10 +600,24 @@
     try {
       const app = initializeApp(firebaseConfig);
       const auth = getAuth(app);
+      auth.languageCode = "en";
       const db = getFirestore(app);
       const appId = "political-blueprints-hp";
 
       await signInAnonymously(auth).catch(() => {});
+
+      // Real Firebase Phone OTP helper (adds +91 for 10-digit Indian numbers)
+      window.pbPhoneAuth = {
+        sendOtp: async (mobile10) => {
+          if (!window.pbRecaptchaVerifier) {
+            window.pbRecaptchaVerifier = new RecaptchaVerifier(auth, "firebase-recaptcha-container", {
+              size: "invisible"
+            });
+          }
+          const fullPhone = `+91${mobile10}`;
+          return await signInWithPhoneNumber(auth, fullPhone, window.pbRecaptchaVerifier);
+        }
+      };
 
       const syncKeys = [
         "pb_role_users_v2",
@@ -781,9 +795,12 @@
     let selectedLoginRole = "admin";
     let currentUser = null;
     let generatedOtp = "";
+    let volConfirmationResult = null;
     let pollPendingVoteTarget = null;
     let pollGeneratedOtp = "";
+    let pollConfirmationResult = null;
     let otherCandGeneratedOtp = "";
+    let otherCandConfirmationResult = null;
     let otherCandVerifiedMobile = "";
     let resElectionType = "VS";
     let resSelectedYear = "2022";
@@ -1024,23 +1041,43 @@
       document.getElementById("login-form")?.classList.remove("hidden");
     }
 
-    function sendVolunteerOtp() {
+    async function sendVolunteerOtp() {
       const mobile = (document.getElementById("vol-otp-mobile")?.value || "").trim();
       if (!/^\d{10}$/.test(mobile)) { showToast("Sahi 10-digit mobile number daalein!", "error"); return; }
-      generatedOtp = String(Math.floor(1000 + Math.random() * 9000));
-      document.getElementById("vol-otp-verify-box")?.classList.remove("hidden");
-      document.getElementById("vol-otp-hint").textContent = `Demo OTP: ${generatedOtp}`;
-      showToast("OTP sent!", "success");
+      const hint = document.getElementById("vol-otp-hint");
+      if (window.pbPhoneAuth) {
+        try {
+          if (hint) hint.textContent = "Sending real SMS OTP...";
+          volConfirmationResult = await window.pbPhoneAuth.sendOtp(mobile);
+          document.getElementById("vol-otp-verify-box")?.classList.remove("hidden");
+          if (hint) hint.textContent = `Real SMS OTP +91${mobile} par bhej diya gaya hai.`;
+          showToast("Real SMS OTP sent!", "success");
+          return;
+        } catch (err) {
+          console.warn("Firebase Phone OTP error:", err);
+          showToast("Phone OTP error: " + (err.message || "Check Firebase Phone Auth"), "error");
+          if (hint) hint.textContent = "Firebase Phone OTP error: " + (err.message || "Check Phone provider & Authorized domains");
+          return;
+        }
+      }
+      showToast("Firebase Phone Auth load nahi hua.", "error");
     }
 
-    function verifyVolunteerOtp() {
+    async function verifyVolunteerOtp() {
       const mobile = (document.getElementById("vol-otp-mobile")?.value || "").trim();
       const code = (document.getElementById("vol-otp-code")?.value || "").trim();
-      if (!generatedOtp || code !== generatedOtp) { showToast("Galat OTP!", "error"); return; }
+      if (!volConfirmationResult || !/^\d{6}$/.test(code)) { showToast("Sahi 6-digit SMS OTP daalein!", "error"); return; }
+      try {
+        await volConfirmationResult.confirm(code);
+      } catch (err) {
+        showToast("Galat OTP!", "error");
+        return;
+      }
       const apps = getJSON(STORAGE_KEYS.volunteerApps, []);
       apps.unshift({ mobile, time: new Date().toLocaleString() });
       setJSON(STORAGE_KEYS.volunteerApps, apps);
-      addVerifiedMobileLog({ type: "Volunteer New User", mobile, seat: "", detail: "OTP verified signup" });
+      addVerifiedMobileLog({ type: "Volunteer New User", mobile, seat: "", detail: "Real SMS OTP verified signup" });
+      volConfirmationResult = null;
       showToast("Mobile verified! Admin ko request bhej di gayi hai.", "success");
       closeVolunteerOtpFlow();
     }
@@ -1295,7 +1332,7 @@
           </div>
           <div id="poll-otp-verify-area" class="hidden space-y-2">
             <div class="flex gap-2">
-              <input id="poll-otp-code" type="text" maxlength="4" placeholder="Enter 4-digit OTP" class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 font-semibold" />
+              <input id="poll-otp-code" type="text" maxlength="6" placeholder="Enter 6-digit SMS OTP" class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 font-semibold" />
               <button type="button" onclick="confirmPollVoteWithOtp()" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-black">Verify & Vote</button>
             </div>
             <p id="poll-otp-hint" class="text-[11px] font-bold text-emerald-700"></p>
@@ -1304,7 +1341,7 @@
       `);
     }
 
-    function sendPollVoteOtp() {
+    async function sendPollVoteOtp() {
       const mobile = (document.getElementById("poll-otp-mobile")?.value || "").trim();
       if (!/^\d{10}$/.test(mobile)) {
         showToast("Sahi 10-digit mobile number daalein!", "error");
@@ -1316,18 +1353,36 @@
         showToast("Is mobile number se pehle hi vote ho chuka hai!", "error");
         return;
       }
-      pollGeneratedOtp = String(Math.floor(1000 + Math.random() * 9000));
-      document.getElementById("poll-otp-verify-area")?.classList.remove("hidden");
       const hint = document.getElementById("poll-otp-hint");
-      if (hint) hint.textContent = `Demo OTP: ${pollGeneratedOtp}`;
-      showToast("OTP sent successfully!", "success");
+      if (window.pbPhoneAuth) {
+        try {
+          if (hint) hint.textContent = "Sending real SMS OTP...";
+          pollConfirmationResult = await window.pbPhoneAuth.sendOtp(mobile);
+          document.getElementById("poll-otp-verify-area")?.classList.remove("hidden");
+          if (hint) hint.textContent = `Real SMS OTP +91${mobile} par bhej diya gaya hai.`;
+          showToast("Real SMS OTP sent!", "success");
+          return;
+        } catch (err) {
+          console.warn("Firebase Phone OTP error:", err);
+          showToast("Phone OTP error: " + (err.message || "Check Firebase Phone Auth"), "error");
+          if (hint) hint.textContent = "Error: " + (err.message || "Check Phone provider & Authorized domains");
+          return;
+        }
+      }
+      showToast("Firebase Phone Auth load nahi hua.", "error");
     }
 
-    function confirmPollVoteWithOtp() {
+    async function confirmPollVoteWithOtp() {
       const mobile = (document.getElementById("poll-otp-mobile")?.value || "").trim();
       const code = (document.getElementById("poll-otp-code")?.value || "").trim();
       if (!pollPendingVoteTarget) return;
-      if (code !== pollGeneratedOtp || !pollGeneratedOtp) {
+      if (!pollConfirmationResult || !/^\d{6}$/.test(code)) {
+        showToast("Sahi 6-digit SMS OTP daalein!", "error");
+        return;
+      }
+      try {
+        await pollConfirmationResult.confirm(code);
+      } catch (err) {
         showToast("Galat OTP!", "error");
         return;
       }
@@ -1345,7 +1400,7 @@
         mobileMap[`${seat}__${mobile}`] = true;
         setJSON(STORAGE_KEYS.pollMobileVotes, mobileMap);
         addVerifiedMobileLog({
-          type: "Live Poll Vote (OTP)",
+          type: "Live Poll Vote (Real SMS OTP)",
           mobile,
           seat,
           detail: `Voted for ${allVotes[seat][idx].name} (${allVotes[seat][idx].party})`
@@ -1353,7 +1408,7 @@
         showToast(`OTP verified! Aapka vote ${allVotes[seat][idx].name} ko record ho gaya.`, "success");
       }
       pollPendingVoteTarget = null;
-      pollGeneratedOtp = "";
+      pollConfirmationResult = null;
       closeModal();
       renderPublicPoll();
     }
@@ -1392,7 +1447,7 @@
             </div>
             <div id="other-cand-otp-box" class="hidden space-y-2">
               <div class="flex gap-2">
-                <input id="other-cand-otp-code" type="text" maxlength="4" placeholder="Enter 4-digit OTP" class="flex-1 px-3.5 py-2 rounded-xl border border-emerald-300 bg-white font-semibold" />
+                <input id="other-cand-otp-code" type="text" maxlength="6" placeholder="Enter 6-digit SMS OTP" class="flex-1 px-3.5 py-2 rounded-xl border border-emerald-300 bg-white font-semibold" />
                 <button type="button" onclick="verifyOtherCandOtp()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-black whitespace-nowrap">Verify OTP</button>
               </div>
               <p id="other-cand-otp-hint" class="text-[11px] font-bold text-emerald-700"></p>
@@ -1406,27 +1461,46 @@
       `);
     }
 
-    function sendOtherCandOtp() {
+    async function sendOtherCandOtp() {
       const mobile = (document.getElementById("other-cand-mobile")?.value || "").trim();
       if (!/^\d{10}$/.test(mobile)) {
         showToast("Sahi 10-digit mobile number daalein!", "error");
         return;
       }
-      otherCandGeneratedOtp = String(Math.floor(1000 + Math.random() * 9000));
       otherCandVerifiedMobile = "";
-      document.getElementById("other-cand-otp-box")?.classList.remove("hidden");
       const hint = document.getElementById("other-cand-otp-hint");
-      if (hint) hint.textContent = `Demo OTP: ${otherCandGeneratedOtp}`;
-      showToast("OTP sent successfully!", "success");
+      if (window.pbPhoneAuth) {
+        try {
+          if (hint) hint.textContent = "Sending real SMS OTP...";
+          otherCandConfirmationResult = await window.pbPhoneAuth.sendOtp(mobile);
+          document.getElementById("other-cand-otp-box")?.classList.remove("hidden");
+          if (hint) hint.textContent = `Real SMS OTP +91${mobile} par bhej diya gaya hai.`;
+          showToast("Real SMS OTP sent!", "success");
+          return;
+        } catch (err) {
+          console.warn("Firebase Phone OTP error:", err);
+          showToast("Phone OTP error: " + (err.message || "Check Firebase Phone Auth"), "error");
+          if (hint) hint.textContent = "Error: " + (err.message || "Check Phone provider & Authorized domains");
+          return;
+        }
+      }
+      showToast("Firebase Phone Auth load nahi hua.", "error");
     }
 
-    function verifyOtherCandOtp() {
+    async function verifyOtherCandOtp() {
       const mobile = (document.getElementById("other-cand-mobile")?.value || "").trim();
       const code = (document.getElementById("other-cand-otp-code")?.value || "").trim();
-      if (!otherCandGeneratedOtp || code !== otherCandGeneratedOtp) {
+      if (!otherCandConfirmationResult || !/^\d{6}$/.test(code)) {
+        showToast("Sahi 6-digit SMS OTP daalein!", "error");
+        return;
+      }
+      try {
+        await otherCandConfirmationResult.confirm(code);
+      } catch (err) {
         showToast("Galat OTP!", "error");
         return;
       }
+      otherCandConfirmationResult = null;
       otherCandVerifiedMobile = mobile;
       const badge = document.getElementById("other-cand-verified-badge");
       if (badge) {
