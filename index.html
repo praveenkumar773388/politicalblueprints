@@ -227,6 +227,185 @@
       </div>
     </section>
 
+    <!-- PAGE: RESULTS -->
+    <section id="page-results" class="hidden-page space-y-6">
+      <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-5">
+        <div>
+          <h2 class="text-2xl font-black text-slate-900">Himachal Pradesh Election Results (ECI)</h2>
+          <p class="text-xs text-slate-500 mt-1">1. Election Type &rarr; 2. Year &rarr; 3. Vidhansabha / Loksabha Seat select karein</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button id="res-type-vs" type="button" onclick="selectResultElectionType('VS')" class="p-4 rounded-2xl border text-left transition bg-slate-900 text-white border-slate-900 shadow">
+            <div class="text-xs font-black uppercase tracking-wider text-sky-300">Vidhansabha</div>
+            <div class="text-base font-black mt-0.5">68 Assembly Constituencies</div>
+          </button>
+          <button id="res-type-ls" type="button" onclick="selectResultElectionType('LS')" class="p-4 rounded-2xl border text-left transition bg-slate-50 text-slate-800 border-slate-200 hover:bg-slate-100">
+            <div class="text-xs font-black uppercase tracking-wider text-sky-700">Loksabha</div>
+            <div class="text-base font-black mt-0.5">4 Parliamentary Constituencies</div>
+          </button>
+        </div>
+
+        <div class="space-y-2">
+          <div class="text-xs font-black text-slate-700 uppercase">2. Select Election Year</div>
+          <div id="res-year-buttons" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div class="space-y-2">
+          <div id="res-seat-heading" class="text-xs font-black text-slate-700 uppercase">3. Select Vidhansabha Seat (68 Seats)</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input id="res-seat-filter" type="text" oninput="renderResultSeatButtons()" placeholder="Search seat number, name or district..." class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-sky-500" />
+            <select id="res-seat-dropdown" onchange="onResultSeatDropdownChange(this.value)" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50 text-xs sm:text-sm font-bold focus:outline-none focus:ring-2 focus:ring-sky-500"></select>
+          </div>
+        </div>
+      </div>
+
+      <div id="detailed-result-box" class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-4"></div>
+
+      <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base font-black text-slate-900">Quick Search — All 68 Seats Summary</h3>
+            <p class="text-xs text-slate-500">Kisi bhi seat, district, party ya candidate ka naam search karein</p>
+          </div>
+          <input id="results-search" type="text" oninput="renderResultsTable()" placeholder="Search seat / district / candidate..." class="w-full sm:w-72 px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-sky-500" />
+        </div>
+        <div id="results-empty-hint" class="text-xs text-slate-500 py-4 text-center bg-slate-50 rounded-2xl border border-dashed border-slate-200">
+          Summary table dekhne ke liye upar search box mein type karein.
+        </div>
+        <div id="results-table-wrap" class="hidden overflow-x-auto">
+          <table class="w-full text-xs text-left">
+            <thead class="bg-slate-900 text-white">
+              <tr>
+                <th class="p-3">#</th>
+                <th class="p-3">Constituency</th>
+                <th class="p-3">District</th>
+                <th class="p-3">Party</th>
+                <th class="p-3">Winner (2022)</th>
+                <th class="p-3 text-right">Margin</th>
+              </tr>
+            </thead>
+            <tbody id="results-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE: LIVE PUBLIC POLL -->
+    <section id="page-voting" class="hidden-page space-y-6">
+      <div class="rounded-3xl bg-gradient-to-br from-emerald-900 via-slate-900 to-slate-950 text-white p-6 sm:p-8 shadow-xl space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="space-y-1">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-200 text-[11px] font-black uppercase tracking-wider">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              Live Public Poll
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-black">Apni Vidhansabha Mein Vote Karein</h2>
+          </div>
+          <div class="w-full sm:w-80">
+            <label class="block text-[11px] font-bold text-slate-300 mb-1">Select Constituency</label>
+            <select id="poll-seat-select" onchange="renderPublicPoll()" class="w-full px-4 py-3 rounded-xl border border-slate-700 bg-white text-slate-900 text-sm font-black focus:outline-none focus:ring-2 focus:ring-emerald-500"></select>
+          </div>
+        </div>
+      </div>
+
+      <div id="public-poll-container" class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-4"></div>
+    </section>
+
+    <!-- PAGE: OUTREACH TOOLS (BULK WHATSAPP & BULK VOICE / SURVEY CALL) -->
+    <section id="page-tools" class="hidden-page space-y-6">
+      <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-black text-slate-900">Bulk Outreach Campaigns</h2>
+          <p class="text-xs text-slate-500">50,000 limit ke saath Bulk WhatsApp ya Bulk Voice / Survey Call schedule karein</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="tab-wa-btn" type="button" onclick="openOutreachTool('wa')" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-black shadow transition">Bulk WhatsApp</button>
+          <button id="tab-vc-btn" type="button" onclick="openOutreachTool('vc')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-black transition">Bulk Voice / Survey Call</button>
+        </div>
+      </div>
+
+      <!-- Bulk WhatsApp Card -->
+      <div id="tool-card-wa" class="bg-white rounded-3xl border-2 border-emerald-200 p-6 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div>
+            <h3 class="text-lg font-black text-emerald-800">Bulk WhatsApp Campaign</h3>
+            <p class="text-xs text-slate-500">Sirf 10-digit valid mobile numbers hi count honge (Max 50,000)</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span id="wa-num-count" class="px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-black">0 / 50,000 Valid Numbers</span>
+            <span id="wa-cost-badge" class="px-3 py-1 rounded-full bg-slate-900 text-white text-xs font-black">Total Rate: ₹0.00</span>
+          </div>
+        </div>
+        <form onsubmit="submitBulkWhatsApp(event)" class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="space-y-2">
+            <label class="block text-xs font-black text-slate-700">1. Mobile Numbers (50,000 Limit) *</label>
+            <textarea id="wa-phones" rows="8" oninput="updateNumberCount('wa-phones', 'wa-num-count', 50000)" placeholder="Har line mein 10-digit number daalein&#10;9816000001&#10;9816000002" class="w-full px-4 py-3 rounded-2xl border border-slate-300 bg-slate-50 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+          </div>
+          <div class="space-y-2">
+            <label class="block text-xs font-black text-slate-700">2. Message Text *</label>
+            <textarea id="wa-msg" rows="8" placeholder="Jo message bhejna hai wo yahan type karein..." class="w-full px-4 py-3 rounded-2xl border border-slate-300 bg-slate-50 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+          </div>
+          <div class="space-y-3 flex flex-col justify-between">
+            <div class="space-y-2">
+              <label class="block text-xs font-black text-slate-700">3. Attachment (Video / Reel / Photo &lt; 10 MB) *</label>
+              <input id="wa-attachment" type="file" accept="image/*,video/*" onchange="validateWaAttachment(this)" class="w-full text-xs font-semibold file:mr-3 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:bg-emerald-600 file:text-white file:font-black hover:file:bg-emerald-700 cursor-pointer border border-dashed border-emerald-300 rounded-2xl p-3 bg-emerald-50/40" />
+              <p id="wa-attachment-info" class="text-[11px] font-bold text-slate-500">Koi file selected nahi hai.</p>
+            </div>
+            <button type="submit" class="w-full py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-black shadow-lg transition">Submit Bulk WhatsApp</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Bulk Voice Call / Survey Call Card -->
+      <div id="tool-card-vc" class="hidden bg-white rounded-3xl border-2 border-indigo-200 p-6 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div>
+            <h3 class="text-lg font-black text-indigo-800">Bulk Voice Call / Survey Call</h3>
+            <p class="text-xs text-slate-500">30-second audio clip ke saath Simple Call ya Survey Call schedule karein</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span id="vc-num-count" class="px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-800 text-xs font-black">0 / 50,000 Valid Numbers</span>
+            <span id="vc-cost-badge" class="px-3 py-1 rounded-full bg-slate-900 text-white text-xs font-black">Total Rate: ₹0.00</span>
+          </div>
+        </div>
+        <form onsubmit="submitBulkVoiceCall(event)" class="space-y-4">
+          <div class="space-y-2">
+            <label class="block text-xs font-black text-slate-700">1. Mobile Numbers (50,000 Limit) *</label>
+            <textarea id="vc-phones" rows="5" oninput="updateNumberCount('vc-phones', 'vc-num-count', 50000)" placeholder="Har line mein 10-digit number daalein&#10;9816000001&#10;9816000002" class="w-full px-4 py-3 rounded-2xl border border-slate-300 bg-slate-50 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="space-y-2">
+              <label class="block text-xs font-black text-slate-700">2. Audio Clip (Max 30 Seconds) *</label>
+              <input id="vc-audio" type="file" accept="audio/*" onchange="validateVcAudio(this)" class="w-full text-xs font-semibold file:mr-3 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:bg-indigo-600 file:text-white file:font-black hover:file:bg-indigo-700 cursor-pointer border border-dashed border-indigo-300 rounded-2xl p-3 bg-indigo-50/40" />
+              <p id="vc-audio-info" class="text-[11px] font-bold text-slate-500">Koi audio clip selected nahi hai.</p>
+            </div>
+
+            <div class="space-y-3">
+              <label class="block text-xs font-black text-slate-700">3. Call Type *</label>
+              <div class="flex gap-3 text-xs font-black">
+                <label class="flex-1 cursor-pointer flex items-center gap-2 p-3 rounded-2xl border border-slate-200 bg-slate-50">
+                  <input type="radio" name="vc-call-type" value="simple" checked onchange="toggleSurveyOptions()" class="accent-indigo-600" />
+                  Simple Call
+                </label>
+                <label class="flex-1 cursor-pointer flex items-center gap-2 p-3 rounded-2xl border border-slate-200 bg-slate-50">
+                  <input type="radio" name="vc-call-type" value="survey" onchange="toggleSurveyOptions()" class="accent-indigo-600" />
+                  Survey Call
+                </label>
+              </div>
+              <div id="vc-survey-range-box" class="hidden space-y-1.5">
+                <label class="block text-xs font-bold text-indigo-800">Survey Options (1 se kitne tak chunna hai?)</label>
+                <input id="vc-survey-max" type="number" min="2" max="9" value="3" class="w-32 px-3 py-2 rounded-xl border border-indigo-300 bg-indigo-50 text-xs font-black" />
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-black shadow-lg transition">Submit Bulk Voice / Survey Call</button>
+        </form>
+      </div>
+    </section>
+
     <!-- PAGE: CAMPAIGN BOOKING -->
     <section id="page-booking" class="hidden-page space-y-6">
       <div class="rounded-3xl bg-gradient-to-br from-slate-950 via-slate-900 to-amber-950 text-white p-6 sm:p-8 shadow-xl border border-slate-800 space-y-2">
@@ -402,6 +581,82 @@
     </span>
   </a>
 
+  <!-- Firebase Live Database & Auth Integration -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBNYJqhvDPZG9k1eycFeOBa3ZBOJT5rxOE",
+      authDomain: "political-blueprints-hp.firebaseapp.com",
+      projectId: "political-blueprints-hp",
+      storageBucket: "political-blueprints-hp.firebasestorage.app",
+      messagingSenderId: "936490780323",
+      appId: "1:936490780323:web:b535eb84c412a4bab42116",
+      measurementId: "G-8QYQ0NL9DS"
+    };
+
+    try {
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+      const db = getFirestore(app);
+      const appId = "political-blueprints-hp";
+
+      await signInAnonymously(auth).catch(() => {});
+
+      const syncKeys = [
+        "pb_role_users_v2",
+        "pb_field_reports_v2",
+        "pb_messages_v2",
+        "pb_vol_apps_v2",
+        "pb_pending_polls_v2",
+        "pb_poll_votes_v2",
+        "pb_verified_mobile_logs_v2",
+        "pb_campaign_bookings_v1"
+      ];
+
+      window.pbCloudSync = {
+        enabled: true,
+        push: async (key, val) => {
+          if (!syncKeys.includes(key)) return;
+          try {
+            const ref = doc(db, "artifacts", appId, "public", "data", "kv_store", key);
+            await setDoc(ref, { json: JSON.stringify(val), updatedAt: Date.now() });
+          } catch (err) {
+            console.warn("Firebase write skipped:", err.message);
+          }
+        }
+      };
+
+      syncKeys.forEach((key) => {
+        const ref = doc(db, "artifacts", appId, "public", "data", "kv_store", key);
+        onSnapshot(
+          ref,
+          (snap) => {
+            if (snap.exists() && snap.data()?.json) {
+              localStorage.setItem(key, snap.data().json);
+              if (typeof window.renderHomeLivePollDashboard === "function") {
+                window.renderHomeLivePollDashboard();
+              }
+              if (typeof window.renderPublicPoll === "function" && !document.getElementById("page-voting")?.classList.contains("hidden-page")) {
+                window.renderPublicPoll();
+              }
+              if (typeof window.renderPortalWorkspace === "function" && !document.getElementById("page-portal")?.classList.contains("hidden-page")) {
+                window.renderPortalWorkspace();
+              }
+            }
+          },
+          (err) => {
+            console.warn("Firebase listen skipped:", err.message);
+          }
+        );
+      });
+    } catch (e) {
+      console.warn("Firebase initialization failed:", e);
+    }
+  </script>
+
   <script>
     const STORAGE_KEYS = {
       roleUsers: "pb_role_users_v2",
@@ -537,7 +792,12 @@
     function getJSON(k, fallback) {
       try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fallback; } catch { return fallback; }
     }
-    function setJSON(k, v) { localStorage.setItem(k, JSON.stringify(v)); }
+    function setJSON(k, v) {
+      localStorage.setItem(k, JSON.stringify(v));
+      if (window.pbCloudSync && window.pbCloudSync.enabled) {
+        window.pbCloudSync.push(k, v);
+      }
+    }
     function escapeHtml(s) {
       return String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
     }
